@@ -2,6 +2,7 @@ package entity
 
 import (
 	"errors"
+	"fmt"
 	"testing"
 )
 
@@ -49,29 +50,6 @@ func TestNewBoard(t *testing.T) {
 			}
 		})
 	}
-}
-
-// -------- helper -------------
-func isEqualBoard(a, b *Board) bool {
-	if a == nil || b == nil {
-		return false
-	}
-
-	if a.size != b.size {
-		return false
-	}
-
-	for i := range a.size {
-		if len(a.places[i]) != len(b.places[i]) {
-			return false
-		}
-		for j := range a.places[i] {
-			if a.places[i][j] != b.places[i][j] {
-				return false
-			}
-		}
-	}
-	return true
 }
 
 func TestPut_basic(t *testing.T) {
@@ -137,4 +115,119 @@ func TestPut_diferentColors(t *testing.T) {
 		t.Fatalf("expected error be [%s] but get [%s]",
 			ErrInvliadRequest, err)
 	}
+}
+
+func TestMove(t *testing.T) {
+	board, err := NewBoard(5)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	blackPiece, err := NewPiece(Black)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	whitePiece, err := NewPiece(White)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	err = board.Put(0, blackPiece)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	err = board.Put(1, whitePiece)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+
+	tests := []struct {
+		tag      string
+		from, to int
+		wantErr  error
+		wantBoard *Board
+	}{
+		{
+			tag:  "invalid source",
+			from: -1,
+			to:   5,
+			wantErr: ErrInvlidArgument,
+		},
+		{
+			tag:  "invalid destiation",
+			from: 1,
+			to:   50,
+			wantErr: ErrInvlidArgument,
+		},
+		{
+			tag:  "Empty house",
+			from: 3,
+			to:   4,
+			wantErr: ErrInvliadRequest,
+		},
+		{
+			tag: "Invalid colors",
+			from: 1,
+			to: 0,
+			wantErr: ErrInvliadRequest,
+		},
+		{
+			tag: "valid move",
+			from: 1,
+			to: 2,
+			wantBoard: &Board{
+				size: 5,
+				places: [][]*Piece{
+					{blackPiece}, {}, {whitePiece}, {}, {},
+				},
+			},
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.tag, func(t *testing.T) {
+			err := board.Move(tc.from, tc.to)
+			if tc.wantErr != nil {
+				if !errors.Is(err, tc.wantErr) {
+					t.Fatalf("expected error be [%s] but get [%s]", ErrInvliadRequest, err)
+				}
+			} else {
+				if err != nil {
+					t.Fatalf("expected err be nil but get [%s]", err)
+				}
+
+				if !isEqualBoard(tc.wantBoard, board) {
+					t.Fatalf("expected err [%v] nil but get \n[%v]", tc.wantBoard, board)
+				}
+			}
+		})
+	}
+
+}
+
+// -------- helper -------------
+func isEqualBoard(a, b *Board) bool {
+	if a == nil || b == nil {
+		return false
+	}
+
+	if a.size != b.size {
+		return false
+	}
+
+	for i := range a.size {
+		if len(a.places[i]) != len(b.places[i]) {
+			return false
+		}
+		for j := range a.places[i] {
+			if a.places[i][j]!= b.places[i][j]{
+				fmt.Println("differnt")
+				return false
+			}
+		}
+	}
+	return true
 }
