@@ -21,16 +21,13 @@ func NewBoard(size int)(*Board, error) {
 	}, nil
 }
 
-func (b *Board)validPlace(house int) bool {
-	return 0 <=  house && house < b.size 
-}
 
 func (b *Board)Put(house int, p *Piece) (error) {
 	if !b.validPlace(house) {
 		return fmt.Errorf("[%w] this place dosn't exit", ErrInvlidArgument)
 	}
-
-	if len(b.places[house]) > 0 {
+	
+		if len(b.places[house]) > 0 {
 		if b.places[house][0].color != p.color {
 			return ErrInvliadRequest
 		}
@@ -38,4 +35,13 @@ func (b *Board)Put(house int, p *Piece) (error) {
 
 	b.places[house] = append(b.places[house], p)
 	return nil
+}
+
+func (b *Board)Board() [][]*Piece {
+	return b.places
+}
+
+// --------------------------------------------------------
+func (b *Board)validPlace(house int) bool {
+	return 0 <=  house && house < b.size 
 }
