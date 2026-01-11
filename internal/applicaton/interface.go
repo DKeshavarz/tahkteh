@@ -1,56 +1,14 @@
 package applicaton
 
 import (
-	"log"
-	"tahkteh/internal/entity"
+	"errors"
 )
 
 type GameController interface {
 	RegisterPlayer(player1, player2 string) (*gameStatus, error)
+	Move(from, to int) (*gameStatus, error)
 }
 
-type gameController struct {
-	turn int
-	players [2]*entity.Player
-	board   *entity.Board
-	dice    *entity.Dice
-	lastDices []int
-}
-
-func New() GameController {
-	dice, err := entity.NewDice(1, 6)
-	if err != nil { log.Fatal(err)}
-	return &gameController{
-		turn: 1,
-		dice: dice,
-		board: defaultBoard(),
-	}
-}
-
-func defaultBoard() (*entity.Board) {
-	board, err := entity.NewBoard(20)
-	if err != nil { log.Fatal(err)}
-
-	order := map[int]struct {
-		count int
-		color entity.Color
-	}{
-		0:  {2, entity.Black},
-		4:  {5, entity.White},
-		6:  {3, entity.White},
-		9:  {5, entity.Black},
-		10: {5, entity.White},
-		13: {3, entity.Black},
-		15: {5, entity.Black},
-		19: {2, entity.White},
-	}
-
-	for key, value := range order {
-		for range value.count {
-			p, err := entity.NewPiece(value.color)
-			if err != nil { log.Fatal(err)}
-			board.Put(key, p)
-		}
-	}
-	return board
-}
+var (
+	ErrInvalidRequest = errors.New("invalid request")
+)
