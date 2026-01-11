@@ -24,6 +24,9 @@ func (g *gameController) RegisterPlayer(player1, player2 string) (response *game
 	dice2 := g.dice.Roll()
 	
 	g.lastDices = append(g.lastDices, dice1, dice2)
+	if dice1 == dice2 {
+		g.lastDices = append(g.lastDices, dice1, dice1)
+	}
 
 	return &gameStatus{
 		Turn: g.turn,
