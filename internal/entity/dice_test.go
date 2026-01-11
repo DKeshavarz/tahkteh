@@ -37,9 +37,9 @@ func TestNewDice(t *testing.T) {
 		_, err := entity.NewDice(tc.low, tc.high)
 
 		if tc.want != nil {
-			if !errors.Is(err, entity.ErrInvlidArgument) {
+			if !errors.Is(err, tc.want) {
 				t.Fatalf("expected error be [%s] but get [%s]",
-					entity.ErrInvlidArgument, err.Error())
+					tc.want, err.Error())
 			}
 		}
 
