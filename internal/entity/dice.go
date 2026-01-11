@@ -13,6 +13,7 @@ type Dice struct {
 
 var (
 	ErrInvlidArgument = errors.New("invalid argument")
+	ErrInvliadRequest = errors.New("invalid request")
 )
 
 func NewDice(low, high int) (*Dice, error) {
