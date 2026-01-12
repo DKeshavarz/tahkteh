@@ -7,6 +7,7 @@ type Board struct {
 	places [][]*Piece
 }
 
+// Use builder disghn patter
 func NewBoard(size int) (*Board, error) {
 	if size <= 0 {
 		return nil, fmt.Errorf("[%w], borad size must be positive", ErrInvlidArgument)
@@ -65,7 +66,27 @@ func (b *Board) Move(from, to int, color Color) error {
 		return err
 	}
 	b.places[from] = b.places[from][:stackSize-1]
-	
+
+	return nil
+}
+
+func (b *Board) Out(from int, color Color) error {
+	if !b.validPlace(from) {
+		return fmt.Errorf("[%w] invalid source point", ErrInvlidArgument)
+	}
+	if !color.validate() {
+		return fmt.Errorf("[%w] this color dosn't exsit", ErrInvlidArgument)
+	}
+	stackSize := len(b.places[from])
+	if stackSize <= 0 {
+		return fmt.Errorf("[%w] destination point is empty", ErrInvliadRequest)
+	}
+	piece := b.places[from][stackSize-1]
+	if piece.color != color {
+		return fmt.Errorf("[%w] you can not move this piece", ErrInvliadRequest)
+	}
+
+	b.places[from] = b.places[from][:stackSize-1]
 	return nil
 }
 

@@ -227,6 +227,97 @@ func TestMove(t *testing.T) {
 
 }
 
+func TestOut(t *testing.T) {
+	board, err := NewBoard(3)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	blackPiece, err := NewPiece(Black)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	whitePiece, err := NewPiece(White)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	err = board.Put(0, blackPiece)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	err = board.Put(1, whitePiece)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	tests := []struct {
+		tag       string
+		from      int
+		color     Color
+		wantErr   error
+		wantBoard *Board
+	}{
+		{
+			tag:     "Invalid house",
+			from:    21,
+			color:   White,
+			wantErr: ErrInvlidArgument,
+		},
+		{
+			tag:     "Wrong color argument",
+			from:    0,
+			color:   "some randon color",
+			wantErr: ErrInvlidArgument,
+		},
+		{
+			tag:     "Empty house",
+			from:    2,
+			color:   White,
+			wantErr: ErrInvliadRequest,
+		},
+		{
+			tag:     "Wrong color argument",
+			from:    0,
+			color:   "some randon color",
+			wantErr: ErrInvlidArgument,
+		},
+		{
+			tag:   "Valid out white",
+			from:  1,
+			color: White,
+			wantBoard: &Board{
+				size: 3,
+				places: [][]*Piece{
+					{blackPiece}, {}, {},
+				},
+			},
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.tag, func(t *testing.T) {
+			err := board.Out(tc.from, tc.color)
+
+			if tc.wantErr != nil {
+				if !errors.Is(err, tc.wantErr) {
+					t.Fatalf("expected error be [%s] but get [%s]", ErrInvliadRequest, err)
+				}
+			} else {
+				if err != nil {
+					t.Fatalf("expected err be nil but get [%s]", err)
+				}
+
+				if !isEqualBoard(tc.wantBoard, board) {
+					t.Fatalf("expected err [%v] nil but get \n[%v]", tc.wantBoard, board)
+				}
+			}
+		})
+	}
+}
+
 // -------- helper -------------
 func isEqualBoard(a, b *Board) bool {
 	if a == nil || b == nil {
