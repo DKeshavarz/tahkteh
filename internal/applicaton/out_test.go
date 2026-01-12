@@ -1,8 +1,27 @@
 package applicaton
 
-import "testing"
+import (
+	"errors"
+	"tahkteh/internal/entity"
+	"testing"
+)
 
 func TestOut(t *testing.T) {
+	//Use builder disghn patter
+	board1, err := entity.NewBoard(20)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+	board1.Put(1, testBlackPiece)
+	board1.Put(2, testWhitePiece)
+
+	board2, err := entity.NewBoard(20)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+	board2.Put(19, testBlackPiece)
+	board2.Put(18, testWhitePiece)
+
 	tests := []struct {
 		tag            string
 		gameController *gameController
@@ -10,11 +29,134 @@ func TestOut(t *testing.T) {
 		wantErr        error
 		checkDice      bool
 		wantGameStatus *gameStatus
-	}{}
+	}{
+		{
+			tag: "Out empty house",
+			gameController: &gameController{
+				turn:  1,
+				board: board1,
+				dice:  testDice,
+				moves: []int{1},
+			},
+			from:    0,
+			wantErr: entity.ErrInvliadRequest,
+		},
+		{
+			tag: "Out opponent color",
+			gameController: &gameController{
+				turn:  1,
+				board: board1,
+				dice:  testDice,
+				moves: []int{2},
+			},
+			from:    1,
+			wantErr: entity.ErrInvliadRequest,
+		},
+		{
+			tag: "Out color black when pieces aren't home",
+			gameController: &gameController{
+				turn:  2,
+				board: board1,
+				dice:  testDice,
+				moves: []int{2},
+			},
+			from:    1,
+			wantErr: ErrInvalidRequest,
+		},
+		{
+			tag: "Out color white when pieces aren't home",
+			gameController: &gameController{
+				turn:  1,
+				board: board2,
+				dice:  testDice,
+				moves: []int{2},
+			},
+			from:    18,
+			wantErr: ErrInvalidRequest,
+		},
+		{
+			tag: "Move Black without dice",
+			gameController: &gameController{
+				turn:  2,
+				board: board2,
+				dice:  testDice,
+				moves: []int{1},
+			},
+			from:    18,
+			wantErr: ErrInvalidRequest,
+		},
+		{
+			tag: "Move white without dice",
+			gameController: &gameController{
+				turn:  1,
+				board: board1,
+				dice:  testDice,
+				moves: []int{4},
+			},
+			from:    2,
+			wantErr: ErrInvalidRequest,
+		},
+		{
+			tag: "Valid white move without turn change",
+			gameController: &gameController{
+				turn:  1,
+				board: board1,
+				dice:  testDice,
+				moves: []int{3, 5},
+			},
+			from: 2,
+			wantGameStatus: &gameStatus{
+				Turn: 1,
+				Board: [][]*entity.Piece{
+					{}, {testBlackPiece}, {}, {}, {},
+					{}, {}, {}, {}, {},
+					{}, {}, {}, {}, {},
+					{}, {}, {}, {}, {},
+				},
+			},
+		},
+		{
+			tag: "Valid black move turn change",
+			gameController: &gameController{
+				turn:  2,
+				board: board2,
+				dice:  testDice,
+				moves: []int{1},
+			},
+			from: 19,
+			wantGameStatus: &gameStatus{
+				Turn: 1,
+				Board: [][]*entity.Piece{
+					{}, {}, {}, {}, {},
+					{}, {}, {}, {}, {},
+					{}, {}, {}, {}, {},
+					{}, {}, {}, {testWhitePiece}, {},
+				},
+			},
+		},
+	}
 
 	for _, tc := range tests {
 		t.Run(tc.tag, func(t *testing.T) {
+			gameStatus, err := tc.gameController.Out(tc.from)
 
+			if tc.wantErr != nil {
+				if !errors.Is(err, tc.wantErr) {
+					t.Fatalf("expected error be [%s] but get [%s]",
+						tc.wantErr, err)
+				}
+			} else {
+
+				if err != nil {
+					t.Fatalf("expected err be nil but get [%s]", err)
+				}
+
+				if !isEqualGameStatus(tc.wantGameStatus, gameStatus, tc.checkDice) {
+					t.Fatalf("expected be [%v] \n\nbut get [%v]",
+						tc.wantGameStatus, gameStatus)
+				}
+
+			}
 		})
 	}
 }

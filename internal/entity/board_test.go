@@ -267,6 +267,12 @@ func TestOut(t *testing.T) {
 			wantErr: ErrInvlidArgument,
 		},
 		{
+			tag:     "Invalid house (board size)",
+			from:    3,
+			color:   White,
+			wantErr: ErrInvlidArgument,
+		},
+		{
 			tag:     "Wrong color argument",
 			from:    0,
 			color:   "some randon color",
