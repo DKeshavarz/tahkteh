@@ -14,3 +14,7 @@ func NewPiece(c Color) (*Piece, error){
 		color: c,
 	}, nil
 }
+
+func (p *Piece) Color() Color{
+	return p.color
+}

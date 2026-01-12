@@ -7,19 +7,19 @@ import (
 
 func TestNewPiece(t *testing.T) {
 	tests := []struct {
-		tag        string
-		color      Color
-		wantErr    error
+		tag       string
+		color     Color
+		wantErr   error
 		wantPiece *Piece
 	}{
 		{
-			tag: "invalid color",
-			color: "somthing",
+			tag:     "invalid color",
+			color:   "somthing",
 			wantErr: ErrInvlidArgument,
 		},
 		{
-			tag: "valid piece",
-			color: Black,
+			tag:       "valid piece",
+			color:     Black,
 			wantPiece: &Piece{color: Black},
 		},
 	}
@@ -40,6 +40,35 @@ func TestNewPiece(t *testing.T) {
 					t.Fatalf("expected error be nil but get [%s]",
 						err)
 				}
+			}
+		})
+	}
+}
+
+func TestColor(t *testing.T) {
+	tests := []struct {
+		tag       string
+		piece     *Piece
+		wantColor Color
+	}{
+		{
+			tag: "getting white color",
+			piece: &Piece{color: White},
+			wantColor: White,
+		},
+		{
+			tag: "getting Black color",
+			piece: &Piece{color: Black},
+			wantColor: Black,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.tag, func(t *testing.T) {
+			color := tc.piece.Color()
+
+			if color !=tc.wantColor {
+				t.Fatalf("expected [%s] but get [%s]", tc.wantColor, color)
 			}
 		})
 	}
