@@ -47,8 +47,8 @@ func (b *Board) Move(from, to int, color Color) error {
 	if !b.validPlace(to) {
 		return fmt.Errorf("[%w] invalid destination point", ErrInvlidArgument)
 	}
-	//TODO: make this cleaner
-	if color != Black && color != White {
+
+	if !color.validate() {
 		return fmt.Errorf("[%w] this color dosn't exsit", ErrInvlidArgument)
 	}
 
