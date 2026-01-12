@@ -17,7 +17,7 @@ func TestRegisterPlayer(t *testing.T) {
 	}{
 		{
 			tag:     "invalid name",
-			player1: "aliiiiiiiiiiiii",
+			player1: "to_fucking_long_name",
 			player2: "reza",
 			wantErr: entity.ErrInvlidArgument,
 		},

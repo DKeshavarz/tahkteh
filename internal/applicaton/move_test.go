@@ -7,14 +7,7 @@ import (
 )
 
 func TestMove(t *testing.T) {
-	whitePiece, err := entity.NewPiece(entity.White)
-	if err != nil {
-		t.Fatalf("expected err be nil but get [%s]", err)
-	}
-	blackPiece, err := entity.NewPiece(entity.Black)
-	if err != nil {
-		t.Fatalf("expected err be nil but get [%s]", err)
-	}
+	
 	board, err := entity.NewBoard(10)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
@@ -22,10 +15,7 @@ func TestMove(t *testing.T) {
 	board.Put(8, whitePiece)
 	board.Put(1, blackPiece)
 
-	dice, err := entity.NewDice(1, 6)
-	if err != nil {
-		t.Fatalf("expected err be nil but get [%s]", err)
-	}
+	
 	gameController := &gameController{
 		turn:  1,
 		dice:  dice,
@@ -108,7 +98,7 @@ func TestMove(t *testing.T) {
 						tc.wantErr, err)
 				}
 			} else {
-				
+
 				if !isEqualGameStatus(tc.wantGameStatus, gameStatus, tc.checkDice) {
 					t.Fatalf("expected be [%v] \n\nbut get [%v]",
 						tc.wantGameStatus, gameStatus)
