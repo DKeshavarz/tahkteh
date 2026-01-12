@@ -6,11 +6,11 @@ import (
 )
 
 type gameController struct {
-	turn      int
-	players   [2]*entity.Player
-	board     *entity.Board
-	dice      *entity.Dice
-	lastDices []int
+	turn    int
+	players [2]*entity.Player
+	board   *entity.Board
+	dice    *entity.Dice
+	moves   []int
 }
 
 func New() GameController {
@@ -24,7 +24,6 @@ func New() GameController {
 		board: defaultBoard(),
 	}
 }
-
 
 // ------------- helper --------------------
 func defaultBoard() *entity.Board {
@@ -53,7 +52,9 @@ func defaultBoard() *entity.Board {
 			if err != nil {
 				log.Fatal(err)
 			}
-			board.Put(key, p)
+			if err := board.Put(key, p); err != nil {
+				log.Fatal(err)
+			}
 		}
 	}
 	return board
