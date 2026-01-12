@@ -12,13 +12,13 @@ func TestMove(t *testing.T) {
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
-	board.Put(8, whitePiece)
-	board.Put(1, blackPiece)
+	board.Put(8, testWhitePiece)
+	board.Put(1, testBlackPiece)
 
 	
 	gameController := &gameController{
 		turn:  1,
-		dice:  dice,
+		dice:  testDice,
 		board: board,
 		moves: []int{3, 1},
 	}
@@ -70,7 +70,7 @@ func TestMove(t *testing.T) {
 				Turn:  1,
 				Dices: []int{3},
 				Board: [][]*entity.Piece{
-					{}, {blackPiece}, {}, {}, {}, {}, {}, {whitePiece}, {}, {},
+					{}, {testBlackPiece}, {}, {}, {}, {}, {}, {testWhitePiece}, {}, {},
 				},
 			},
 		},
@@ -82,7 +82,7 @@ func TestMove(t *testing.T) {
 			wantGameStatus: &gameStatus{
 				Turn: 2,
 				Board: [][]*entity.Piece{
-					{}, {blackPiece}, {}, {}, {whitePiece}, {}, {}, {}, {}, {},
+					{}, {testBlackPiece}, {}, {}, {testWhitePiece}, {}, {}, {}, {}, {},
 				},
 			},
 		},

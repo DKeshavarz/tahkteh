@@ -7,28 +7,28 @@ import (
 )
 
 var (
-	whitePiece, blackPiece *entity.Piece
-	dice *entity.Dice
+	testWhitePiece, testBlackPiece *entity.Piece
+	testDice *entity.Dice
 )
 
 func TestMain(m *testing.M) {
 	var err error
-	whitePiece, err = entity.NewPiece(entity.White)
+	testWhitePiece, err = entity.NewPiece(entity.White)
 	if err != nil {
 		log.Fatalf("expected err be nil but get [%s]", err)
 	}
 
-	blackPiece, err = entity.NewPiece(entity.Black)
+	testBlackPiece, err = entity.NewPiece(entity.Black)
 	if err != nil {
 		log.Fatalf("expected err be nil but get [%s]", err)
 	}
 
-	dice, err = entity.NewDice(1, 6)
+	testDice, err = entity.NewDice(1, 6)
 	if err != nil {
 		log.Fatalf("expected err be nil but get [%s]", err)
 	}
 
-	
+
 	m.Run()
 }
 func equalSlice(a, b []int) bool {
