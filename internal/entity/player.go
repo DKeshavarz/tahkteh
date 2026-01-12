@@ -2,13 +2,6 @@ package entity
 
 import "fmt"
 
-type Color string
-
-var (
-	Black Color= "black"
-	White Color= "white"
-)
-
 type Player struct {
 	color Color
 	name string
