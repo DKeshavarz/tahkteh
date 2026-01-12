@@ -18,7 +18,7 @@ func equalSlice(a, b []int) bool {
 	return true
 }
 
-func isEqualGameStatus(a, b *gameStatus) bool {
+func isEqualGameStatus(a, b *gameStatus, checkDice bool) bool {
 	if a == nil || b == nil {
 		return false
 	}
@@ -27,6 +27,10 @@ func isEqualGameStatus(a, b *gameStatus) bool {
 		return false
 	}
 
+	if checkDice && !equalSlice(a.Dices, b.Dices){
+		return false
+	}
+	
 	return isEqualBoards(a.Board, b.Board)
 }
 

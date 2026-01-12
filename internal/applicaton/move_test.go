@@ -85,12 +85,12 @@ func TestMove(t *testing.T) {
 			},
 		},
 		{
-			tag:  "valid move wit turn change",
-			from: 7,
-			to:   4,
+			tag:       "valid move wit turn change",
+			from:      7,
+			to:        4,
 			checkDice: false,
 			wantGameStatus: &gameStatus{
-				Turn:  2,
+				Turn: 2,
 				Board: [][]*entity.Piece{
 					{}, {blackPiece}, {}, {}, {whitePiece}, {}, {}, {}, {}, {},
 				},
@@ -108,15 +108,12 @@ func TestMove(t *testing.T) {
 						tc.wantErr, err)
 				}
 			} else {
-				if !isEqualGameStatus(tc.wantGameStatus, gameStatus) {
+				
+				if !isEqualGameStatus(tc.wantGameStatus, gameStatus, tc.checkDice) {
 					t.Fatalf("expected be [%v] \n\nbut get [%v]",
 						tc.wantGameStatus, gameStatus)
 				}
 
-				if tc.checkDice && !equalSlice(tc.wantGameStatus.Dices, gameStatus.Dices) {
-					t.Fatalf("expected be [%v] but get [%v]",
-						tc.wantGameStatus.Dices, gameStatus.Dices)
-				}
 				if err != nil {
 					t.Fatalf("expected err be nil but get [%s]", err)
 				}
@@ -125,4 +122,3 @@ func TestMove(t *testing.T) {
 		})
 	}
 }
-

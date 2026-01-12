@@ -50,7 +50,7 @@ func TestRegisterPlayer(t *testing.T) {
 						tc.wantErr, err)
 				}
 			} else {
-				if !isEqualGameStatus(tc.wantGameStatus, gameStatus) {
+				if !isEqualGameStatus(tc.wantGameStatus, gameStatus, false) {
 					t.Fatalf("expected be [%v] \n\nbut get [%v]",
 						tc.wantGameStatus, gameStatus)
 				}
