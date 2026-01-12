@@ -40,12 +40,16 @@ func (b *Board) Board() [][]*Piece {
 	return b.places
 }
 
-func (b *Board) Move(from, to int) error {
+func (b *Board) Move(from, to int, color Color) error {
 	if !b.validPlace(from) {
 		return fmt.Errorf("[%w] invalid source point", ErrInvlidArgument)
 	}
 	if !b.validPlace(to) {
 		return fmt.Errorf("[%w] invalid destination point", ErrInvlidArgument)
+	}
+	//TODO: make this cleaner
+	if color != Black && color != White {
+		return fmt.Errorf("[%w] this color dosn't exsit", ErrInvlidArgument)
 	}
 
 	stackSize := len(b.places[from])
@@ -54,6 +58,9 @@ func (b *Board) Move(from, to int) error {
 	}
 
 	piece := b.places[from][stackSize-1]
+	if piece.color != color {
+		return fmt.Errorf("[%w] you can not move this piece", ErrInvliadRequest)
+	}
 	if err := b.Put(to, piece); err != nil {
 		return err
 	}

@@ -143,41 +143,60 @@ func TestMove(t *testing.T) {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
 
-
 	tests := []struct {
-		tag      string
-		from, to int
-		wantErr  error
+		tag       string
+		from, to  int
+		color     Color
+		wantErr   error
 		wantBoard *Board
 	}{
 		{
-			tag:  "invalid source",
-			from: -1,
-			to:   5,
+			tag:     "invalid source",
+			from:    -1,
+			to:      5,
+			color:   White,
 			wantErr: ErrInvlidArgument,
 		},
 		{
-			tag:  "invalid destiation",
-			from: 1,
-			to:   50,
+			tag:     "invalid destiation",
+			from:    1,
+			to:      50,
+			color:   White,
 			wantErr: ErrInvlidArgument,
 		},
 		{
-			tag:  "Empty house",
-			from: 3,
-			to:   4,
+			tag:     "Empty house",
+			from:    3,
+			to:      4,
+			color:   White,
 			wantErr: ErrInvliadRequest,
 		},
 		{
-			tag: "Invalid colors",
-			from: 1,
-			to: 0,
+			tag:     "Invalid colors stacking",
+			from:    1,
+			to:      0,
+			color:   White,
 			wantErr: ErrInvliadRequest,
 		},
 		{
-			tag: "valid move",
-			from: 1,
-			to: 2,
+			tag:     "Invalid color as argument",
+			from:    1,
+			to:      2,
+			color:   "blue",
+			wantErr: ErrInvlidArgument,
+		},
+		{
+			tag:     "Invalid colors moving",
+			from:    1,
+			to:      2,
+			color:   Black,
+			wantErr: ErrInvliadRequest,
+		},
+		{
+			tag:   "valid move",
+			from:  1,
+			to:    2,
+			color: White,
 			wantBoard: &Board{
 				size: 5,
 				places: [][]*Piece{
@@ -189,7 +208,7 @@ func TestMove(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.tag, func(t *testing.T) {
-			err := board.Move(tc.from, tc.to)
+			err := board.Move(tc.from, tc.to, tc.color)
 			if tc.wantErr != nil {
 				if !errors.Is(err, tc.wantErr) {
 					t.Fatalf("expected error be [%s] but get [%s]", ErrInvliadRequest, err)
@@ -223,7 +242,7 @@ func isEqualBoard(a, b *Board) bool {
 			return false
 		}
 		for j := range a.places[i] {
-			if a.places[i][j]!= b.places[i][j]{
+			if a.places[i][j] != b.places[i][j] {
 				fmt.Println("differnt")
 				return false
 			}
