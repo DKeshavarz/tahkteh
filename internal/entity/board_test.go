@@ -318,6 +318,47 @@ func TestOut(t *testing.T) {
 	}
 }
 
+func TestValidPlace(t *testing.T) {
+	board, err := NewBoard(3)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	tests := []struct {
+		tag      string
+		house    int
+		expected bool
+	}{
+		{
+			tag: "Negetive",
+			house: -1,
+			expected: false,
+		},
+		{
+			tag: "Zero",
+			house: 0,
+			expected: true,
+		},
+		{
+			tag: "Board size",
+			house: 3,
+			expected: false,
+		},
+		{
+			tag: "valid",
+			house: 2,
+			expected: true,
+		},
+	}
+
+	for _, tc := range tests {
+		got := board.validPlace(tc.house)
+		if tc.expected != got {
+			t.Fatal("expected ", tc.expected, " but get ", got)
+		}
+	}
+}
+
 // -------- helper -------------
 func isEqualBoard(a, b *Board) bool {
 	if a == nil || b == nil {
