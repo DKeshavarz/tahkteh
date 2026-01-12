@@ -18,19 +18,12 @@ func (g *gameController) RegisterPlayer(player1, player2 string) (response *game
 	if g.players[1], err = entity.NewPlayer(player2, entity.Black); err != nil {
 		return nil, err
 	}
-
 	
-	dice1 := g.dice.Roll()
-	dice2 := g.dice.Roll()
-	
-	g.moves = append(g.moves, dice1, dice2)
-	if dice1 == dice2 {
-		g.moves = append(g.moves, dice1, dice1)
-	}
+	g.rollDices()
 
 	return &gameStatus{
 		Turn: g.turn,
-		Dices: []int{dice1, dice2},
+		Dices: g.moves,
 		Board: g.board.Board(),
 	}, nil
 }

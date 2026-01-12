@@ -35,13 +35,7 @@ func (g *gameController) Move(from, to int) (*gameStatus, error) {
 
 	g.moves = append(g.moves[:index], g.moves[index+1:]...)
 	if len(g.moves) == 0 {
-		g.turn = g.turn % 2 + 1
-		num1 := g.dice.Roll()
-		num2 := g.dice.Roll()
-		g.moves = append(g.moves, num1, num2)
-		if num1 == num2 {
-			g.moves = append(g.moves, num1, num2)
-		}
+		g.swithTurn()
 	}
 	return &gameStatus{
 		Turn: g.turn,

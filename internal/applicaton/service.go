@@ -59,3 +59,19 @@ func defaultBoard() *entity.Board {
 	}
 	return board
 }
+
+func (g *gameController) swithTurn() {
+	g.turn = g.turn%2 + 1
+	g.rollDices()
+}
+
+func (g *gameController) rollDices() {
+	num1 := g.dice.Roll()
+	num2 := g.dice.Roll()
+
+	g.moves = nil
+	g.moves = append(g.moves, num1, num2)
+	if num1 == num2 {
+		g.moves = append(g.moves, num1, num2)
+	}
+}
