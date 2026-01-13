@@ -1,11 +1,35 @@
 package shell
 
-type Shell interface {
-	Start() error
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+)
+
+func (s *shell) read() (str string) {
+	reader := bufio.NewReader(os.Stdin)
+	text, _ := reader.ReadString('\n')
+	return strings.TrimSpace(text)
 }
 
-type shell struct{}
+func (s *shell) prompt() {
+	fmt.Print("> ")
+}
 
-func New() Shell {
-	return &shell{}
+func (s *shell) tokenize(input string) (resault []string) {
+	var lastword string
+	for i := range input {
+		if input[i] != ' ' {
+			lastword += string(input[i])
+		} else if lastword != "" {
+			resault = append(resault, lastword)
+			lastword = ""
+		}
+	}
+
+	if len(lastword) >  0{
+		resault = append(resault, lastword)
+	}
+	return
 }
