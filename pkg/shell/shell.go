@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-type shell struct{
+type shell struct {
 	commands map[string]HandlerFunc
 }
 
@@ -40,12 +40,21 @@ func (s *shell) tokenize(input string) (resault []string) {
 		}
 	}
 
-	if len(lastword) >  0{
+	if len(lastword) > 0 {
 		resault = append(resault, lastword)
 	}
 	return
 }
 
-func (s *shell) exe(c *Context) error{
-	return nil
+func (s *shell) exe(c Context) error {
+	args := c.Args()
+	if len(args) == 0 {
+		return nil
+	}
+	handler, ok := s.commands[args[0]]
+	if !ok {
+		return ErrCammandNotFound
+	}
+
+	return handler(c)
 }

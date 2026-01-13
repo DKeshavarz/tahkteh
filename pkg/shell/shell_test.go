@@ -41,17 +41,62 @@ func TestTokenize(t *testing.T) {
 }
 
 func TestExe(t *testing.T) {
+	cutomErr := errors.New("custom err")
+
 	tests := []struct {
 		tag     string
 		shell   *shell
-		context *Context
+		context Context
 		wantErr error
+		wantMsg string
 	}{
 		{
-			tag: "Command doesn't exist",
-			shell: &shell{},
-			context: nil, //TODO
+			tag:     "Command doesn't exist",
+			shell:   &shell{commands: make(map[string]HandlerFunc)},
+			context: NewContext([]string{"cd", ".."}),
 			wantErr: ErrCammandNotFound,
+		},
+		{
+			tag:     "Context with empty args",
+			shell:   &shell{commands: make(map[string]HandlerFunc)},
+			context: NewContext(nil),
+			wantMsg: "",
+		},
+		{
+			tag: "excute funtion with no args",
+			shell: &shell{commands: map[string]HandlerFunc{
+				"command1": func(c Context) error {
+					return c.SetMessage("meow moew1")
+				},
+				"command2": func(c Context) error {
+					return c.SetMessage("meow moew2")
+				},
+			}},
+			context: NewContext([]string{"command1"}),
+			wantMsg: "meow moew1",
+		},
+		{
+			tag: "excute funtion with many args",
+			shell: &shell{commands: map[string]HandlerFunc{
+				"command1": func(c Context) error {
+					return c.SetMessage("meow moew1")
+				},
+				"command2": func(c Context) error {
+					return c.SetMessage("meow moew2")
+				},
+			}},
+			context: NewContext([]string{"command2", "1", "2", "hh"}),
+			wantMsg: "meow moew2",
+		},
+		{
+			tag: "excute funtion with error",
+			shell: &shell{commands: map[string]HandlerFunc{
+				"command1": func(c Context) error {
+					return cutomErr
+				},
+			}},
+			context: NewContext([]string{"command1", "1", "2", "hh"}),
+			wantErr: cutomErr,
 		},
 	}
 
@@ -62,6 +107,15 @@ func TestExe(t *testing.T) {
 				if !errors.Is(err, tc.wantErr) {
 					t.Fatalf("expected [%s] but got [%s]", tc.wantErr, err)
 				}
+			} else {
+				if err != nil {
+					t.Fatalf("expected nil but got [%s]", err)
+				}
+
+				if tc.context.Message() != tc.wantMsg {
+					t.Fatalf("expected [%s] but got [%s]", tc.wantMsg, tc.context.Message())
+				}
+
 			}
 		})
 	}

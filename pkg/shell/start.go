@@ -17,5 +17,6 @@ func (s *shell) Start() error {
 }
 
 func (s *shell) On(command string,fn HandlerFunc){
+	//TODO, invalid command = ""
 	s.commands[command] = fn
 }

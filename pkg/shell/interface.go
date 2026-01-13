@@ -2,7 +2,7 @@ package shell
 
 import "errors"
 
-type HandlerFunc func(c *Context) error
+type HandlerFunc func(c Context) error
 
 var (
 	ErrCammandNotFound = errors.New("command not found")
@@ -13,6 +13,4 @@ type Shell interface {
 	On(command string, fn HandlerFunc)
 }
 
-type Context interface {
-	String() error
-}
+
