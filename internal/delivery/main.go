@@ -23,6 +23,9 @@ func Start(gc app.GameController) error {
 	terminal.On("start", handler.Start)
 	terminal.On("s", handler.Start)
 
+	terminal.On("move", handler.Move)
+	terminal.On("m", handler.Move)
+
 	return terminal.Start()
 }
 
