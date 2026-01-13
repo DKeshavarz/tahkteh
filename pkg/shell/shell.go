@@ -58,3 +58,14 @@ func (s *shell) exe(c Context) error {
 
 	return handler(c)
 }
+
+func (s *shell) show(msg string, err error) {
+	if err != nil {
+		fmt.Println(red, err.Error(), reset)
+		return
+	}
+	if msg == "" {
+		return
+	}
+	fmt.Println(msg)
+}
