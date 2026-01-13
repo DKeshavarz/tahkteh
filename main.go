@@ -1,8 +1,11 @@
 package main
 
-import "tahkteh/pkg/shell"
+import (
+	app "tahkteh/internal/applicaton"
+	"tahkteh/internal/delivery"
+)
 
 func main() {
-	shell := shell.New()
-	shell.Start()
+	gc := app.New()
+	delivery.Start(gc)
 }
