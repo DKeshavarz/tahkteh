@@ -1,6 +1,9 @@
 package shell
 
-import "testing"
+import (
+	"errors"
+	"testing"
+)
 
 func TestTokenize(t *testing.T) {
 	tests := []struct {
@@ -37,16 +40,43 @@ func TestTokenize(t *testing.T) {
 	}
 }
 
+func TestExe(t *testing.T) {
+	tests := []struct {
+		tag     string
+		shell   *shell
+		context *Context
+		wantErr error
+	}{
+		{
+			tag: "Command doesn't exist",
+			shell: &shell{},
+			context: nil, //TODO
+			wantErr: ErrCammandNotFound,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.tag, func(t *testing.T) {
+			err := tc.shell.exe(tc.context)
+			if tc.wantErr != nil {
+				if !errors.Is(err, tc.wantErr) {
+					t.Fatalf("expected [%s] but got [%s]", tc.wantErr, err)
+				}
+			}
+		})
+	}
+}
+
 // -------------- helper -----------------
 
-func isEqualSlice(a, b []string) bool{
+func isEqualSlice(a, b []string) bool {
 	if len(a) != len(b) {
 		return false
 	}
 
 	for i := range a {
 		if a[i] != b[i] {
-			return  false
+			return false
 		}
 	}
 

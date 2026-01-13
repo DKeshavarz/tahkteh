@@ -12,7 +12,9 @@ type shell struct{
 }
 
 func New() Shell {
-	return &shell{}
+	return &shell{
+		commands: make(map[string]HandlerFunc),
+	}
 }
 
 // ---------- helpers ---------------------
@@ -42,4 +44,8 @@ func (s *shell) tokenize(input string) (resault []string) {
 		resault = append(resault, lastword)
 	}
 	return
+}
+
+func (s *shell) exe(c *Context) error{
+	return nil
 }
