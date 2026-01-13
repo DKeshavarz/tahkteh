@@ -28,10 +28,10 @@ func TestRegisterPlayer(t *testing.T) {
 			wantGameStatus: &GameStatus{
 				Turn: 1,
 				Board: [][]*entity.Piece{
-					creatPiece(2, entity.Black), {}, {}, {}, creatPiece(5, entity.White),
-					{}, creatPiece(3, entity.White), {}, {}, creatPiece(5, entity.Black),
-					creatPiece(5, entity.White), {}, {}, creatPiece(3, entity.Black), {},
-					creatPiece(5, entity.Black), {}, {}, {}, creatPiece(2, entity.White),
+					creatPiece(2, entity.Black), {}, {}, {}, {}, creatPiece(5, entity.White),
+					{}, creatPiece(3, entity.White), {}, {}, {}, creatPiece(5, entity.Black),
+					creatPiece(5, entity.White), {}, {}, {}, creatPiece(3, entity.Black), {},
+					creatPiece(5, entity.Black), {}, {}, {}, {}, creatPiece(2, entity.White),
 				},
 			},
 			diceHigh: 6,

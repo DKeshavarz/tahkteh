@@ -27,7 +27,7 @@ func New() GameController {
 
 // ------------- helper --------------------
 func defaultBoard() *entity.Board {
-	board, err := entity.NewBoard(20)
+	board, err := entity.NewBoard(4 * 6)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -37,13 +37,13 @@ func defaultBoard() *entity.Board {
 		color entity.Color
 	}{
 		0:  {2, entity.Black},
-		4:  {5, entity.White},
-		6:  {3, entity.White},
-		9:  {5, entity.Black},
-		10: {5, entity.White},
-		13: {3, entity.Black},
-		15: {5, entity.Black},
-		19: {2, entity.White},
+		5:  {5, entity.White},
+		7:  {3, entity.White},
+		11: {5, entity.Black},
+		12: {5, entity.White},
+		16: {3, entity.Black},
+		18: {5, entity.Black},
+		23: {2, entity.White},
 	}
 
 	for key, value := range order {
