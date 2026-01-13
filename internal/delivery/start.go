@@ -36,13 +36,13 @@ func (h *handler) Start(c shell.Context) error {
 }
 
 func show(gameStatus *applicaton.GameStatus) (res string) {
-	res += fmt.Sprintf("This is player [%d] Turn\n", gameStatus.Turn)
+	res += fmt.Sprintf("This is player [%d] Turn\n\n", gameStatus.Turn)
 
 	res += "The remaning moves are ->"
 	for _, val := range gameStatus.Dices {
 		res += fmt.Sprintf(" %d", val)
 	}
-	res += "\n"
+	res += "\n\n"
 	res += ShowBoad(gameStatus.Board)
 	return res
 }
