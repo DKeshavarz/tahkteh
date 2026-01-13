@@ -1,8 +1,8 @@
 package main
 
-import "fmt"
-
+import "tahkteh/pkg/shell"
 
 func main() {
-	fmt.Println("hello")
+	shell := shell.New()
+	shell.Start()
 }
