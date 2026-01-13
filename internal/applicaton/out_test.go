@@ -8,14 +8,14 @@ import (
 
 func TestOut(t *testing.T) {
 	//Use builder disghn patter
-	board1, err := entity.NewBoard(20)
+	board1, err := entity.NewBoard(24)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
 	board1.Put(1, testBlackPiece)
 	board1.Put(2, testWhitePiece)
 
-	board2, err := entity.NewBoard(20)
+	board2, err := entity.NewBoard(24)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
