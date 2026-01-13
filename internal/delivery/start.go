@@ -1,8 +1,6 @@
 package delivery
 
 import (
-	"fmt"
-	"tahkteh/internal/applicaton"
 	"tahkteh/pkg/shell"
 )
 
@@ -30,17 +28,4 @@ func (h *handler) Start(c shell.Context) error {
 
 	msg := h.show(gameStatus)
 	return c.SetMessage(msg)
-}
-
-func (h *handler)show(gameStatus *applicaton.GameStatus) (res string) {
-	res += fmt.Sprintf("This is player [%d] Turn\n\n", gameStatus.Turn)
-
-	res += "The remaning moves are ->"
-	for _, val := range gameStatus.Dices {
-		res += fmt.Sprintf(" %d", val)
-	}
-	res += "\n\n"
-	h.viewer.SetBoard(gameStatus.Board)
-	res += h.viewer.Show()
-	return res
 }

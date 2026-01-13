@@ -2,18 +2,19 @@ package delivery
 
 import (
 	"errors"
+	"fmt"
 	app "tahkteh/internal/applicaton"
 	"tahkteh/pkg/shell"
 )
 
 type handler struct {
-	game app.GameController
+	game   app.GameController
 	viewer *boardViewer
 }
 
 func newHandler(gc app.GameController) *handler {
 	return &handler{
-		game: gc,
+		game:   gc,
 		viewer: NewBoardViewer(),
 	}
 }
@@ -34,3 +35,17 @@ func Start(gc app.GameController) error {
 var (
 	ErrInvalidArgs = errors.New("wrong argument, use `help` for more in formation")
 )
+
+// ------------------ helpers -----------------
+func (h *handler) show(gameStatus *app.GameStatus) (res string) {
+	res += fmt.Sprintf("This is player [%d] Turn\n\n", gameStatus.Turn)
+
+	res += "The remaning moves are ->"
+	for _, val := range gameStatus.Dices {
+		res += fmt.Sprintf(" %d", val)
+	}
+	res += "\n\n"
+
+	res += h.viewer.Show(gameStatus.Board)
+	return res
+}

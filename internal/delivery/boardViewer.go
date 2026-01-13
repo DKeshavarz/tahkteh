@@ -26,11 +26,8 @@ func NewBoardViewer() *boardViewer {
 	}
 }
 
-func (b *boardViewer) SetBoard(board [][]*entity.Piece) {
+func (b *boardViewer) Show(board [][]*entity.Piece) (res string) {
 	b.board = board
-}
-
-func (b *boardViewer) Show() (res string) {
 	//TODO: what shoud i do about fuking side effect ?
 	b.createPalet()
 
