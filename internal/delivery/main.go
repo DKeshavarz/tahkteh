@@ -1,6 +1,7 @@
 package delivery
 
 import (
+	"errors"
 	app "tahkteh/internal/applicaton"
 	"tahkteh/pkg/shell"
 )
@@ -20,6 +21,11 @@ func Start(gc app.GameController) error {
 
 	handler := newHandler(gc)
 	terminal.On("start", handler.Start)
-	
+	terminal.On("s", handler.Start)
+
 	return terminal.Start()
 }
+
+var (
+	ErrInvalidArgs = errors.New("wrong argument, use `help` for more in formation")
+)
