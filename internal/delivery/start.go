@@ -50,7 +50,7 @@ func show(gameStatus *applicaton.GameStatus) (res string) {
 func ShowBoad(board [][]*entity.Piece) (res string) {
 	const (
 		houseSize = 5
-		pageSize  = 5
+		pageSize  = 6
 		high      = 17
 		width     = pageSize * 2
 	)
@@ -68,15 +68,15 @@ func ShowBoad(board [][]*entity.Piece) (res string) {
 		}
 	}
 
-	for house := range 10 {
+	for house := range width {
 		for cnt := range board[house] {
 			arr[high-cnt-1][width-house-1][houseSize/2] = 'O'
 		}
 	}
 
-	for house := 10; house < 20; house++ {
+	for house := width; house < 2* width; house++ {
 		for cnt := range board[house] {
-			arr[cnt][house-10][houseSize/2] = 'O'
+			arr[cnt][house- width][houseSize/2] = 'O'
 		}
 	}
 
