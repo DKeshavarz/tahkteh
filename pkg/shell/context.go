@@ -1,11 +1,5 @@
 package shell
 
-type Context interface {
-	Args() []string
-	Message() string
-	SetMessage(string) error
-}
-
 type context struct {
 	args []string
 	msg  string

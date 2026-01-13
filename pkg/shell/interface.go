@@ -4,13 +4,24 @@ import "errors"
 
 type HandlerFunc func(c Context) error
 
+type Context interface {
+	Args() []string
+	Message() string
+	SetMessage(string) error
+}
+
+type Shell interface {
+	Start() error
+	On(command string, fn HandlerFunc)
+}
+
 var (
 	ErrCammandNotFound = errors.New("command not found")
 )
 
 const (
-	reset   = "\033[0m"
-	red     = "\033[31m"
+	reset = "\033[0m"
+	red   = "\033[31m"
 	// green   = "\033[32m"
 	// yellow  = "\033[33m"
 	// blue    = "\033[34m"
@@ -19,10 +30,3 @@ const (
 	// gray    = "\033[37m"
 	// white   = "\033[97m"
 )
-
-type Shell interface {
-	Start() error
-	On(command string, fn HandlerFunc)
-}
-
-

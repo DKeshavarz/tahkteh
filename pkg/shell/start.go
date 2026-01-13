@@ -1,8 +1,7 @@
 package shell
 
 func (s *shell) Start() error {
-	//todo
-	for range 2 {
+	for {
 		s.prompt()
 		str := s.read()
 		tokens := s.tokenize(str)
@@ -10,10 +9,11 @@ func (s *shell) Start() error {
 		err := s.exe(ctx)
 		s.show(ctx.Message(), err)
 	}
-	return nil
 }
 
 func (s *shell) On(command string, fn HandlerFunc) {
-	//TODO, invalid command = ""
+	if fn == nil || command == "" {
+		return
+	}
 	s.commands[command] = fn
 }
