@@ -27,6 +27,6 @@ func (h *handler) Move(c shell.Context) error {
 	if err != nil {
 		return err
 	}
-	msg := show(gameStatus)
+	msg := h.show(gameStatus)
 	return c.SetMessage(fmt.Sprintf("\n%s\n", msg))
 }

@@ -8,11 +8,13 @@ import (
 
 type handler struct {
 	game app.GameController
+	viewer *boardViewer
 }
 
 func newHandler(gc app.GameController) *handler {
 	return &handler{
 		game: gc,
+		viewer: NewBoardViewer(),
 	}
 }
 
