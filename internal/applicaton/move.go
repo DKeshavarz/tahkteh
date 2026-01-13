@@ -5,7 +5,7 @@ import (
 	"tahkteh/internal/entity"
 )
 
-func (g *gameController) Move(from, to int) (*gameStatus, error) {
+func (g *gameController) Move(from, to int) (*GameStatus, error) {
 	if from == to {
 		return nil, fmt.Errorf("[%w] source and destnation must differ", ErrInvalidRequest)
 	}
@@ -27,7 +27,7 @@ func (g *gameController) Move(from, to int) (*gameStatus, error) {
 	if index == -1 {
 		return nil, fmt.Errorf("[%w] you must move according to dice", ErrInvalidRequest)
 	}
-	
+
 	//TODO: unwrap error
 	if err := g.board.Move(from, to, color); err != nil {
 		return nil, err
@@ -37,8 +37,8 @@ func (g *gameController) Move(from, to int) (*gameStatus, error) {
 	if len(g.moves) == 0 {
 		g.swithTurn()
 	}
-	return &gameStatus{
-		Turn: g.turn,
+	return &GameStatus{
+		Turn:  g.turn,
 		Board: g.board.Board(),
 		Dices: g.moves,
 	}, nil

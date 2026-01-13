@@ -6,7 +6,7 @@ import (
 	"tahkteh/internal/entity"
 )
 
-func (g *gameController) Out(from int) (*gameStatus, error) {
+func (g *gameController) Out(from int) (*GameStatus, error) {
 	color := entity.White
 	if g.turn == 2 {
 		color = entity.Black
@@ -41,7 +41,7 @@ func (g *gameController) Out(from int) (*gameStatus, error) {
 	if len(g.moves) == 0 {
 		g.swithTurn()
 	}
-	return &gameStatus{
+	return &GameStatus{
 		Turn:  g.turn,
 		Board: g.board.Board(),
 		Dices: g.moves,

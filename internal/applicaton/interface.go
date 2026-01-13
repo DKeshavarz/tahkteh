@@ -5,9 +5,9 @@ import (
 )
 
 type GameController interface {
-	RegisterPlayer(player1, player2 string) (*gameStatus, error)
-	Move(from, to int) (*gameStatus, error)
-	Out(from int) (*gameStatus, error)
+	RegisterPlayer(player1, player2 string) (*GameStatus, error)
+	Move(from, to int) (*GameStatus, error)
+	Out(from int) (*GameStatus, error)
 }
 
 var (

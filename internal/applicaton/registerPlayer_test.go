@@ -11,7 +11,7 @@ func TestRegisterPlayer(t *testing.T) {
 		tag              string
 		player1, player2 string
 		wantErr          error
-		wantGameStatus   *gameStatus
+		wantGameStatus   *GameStatus
 		diceHigh         int
 		diceLow          int
 	}{
@@ -25,7 +25,7 @@ func TestRegisterPlayer(t *testing.T) {
 			tag:     "valid request",
 			player1: "ali",
 			player2: "reza",
-			wantGameStatus: &gameStatus{
+			wantGameStatus: &GameStatus{
 				Turn: 1,
 				Board: [][]*entity.Piece{
 					creatPiece(2, entity.Black), {}, {}, {}, creatPiece(5, entity.White),

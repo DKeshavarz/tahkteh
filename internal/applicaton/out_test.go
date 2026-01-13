@@ -28,7 +28,7 @@ func TestOut(t *testing.T) {
 		from           int
 		wantErr        error
 		checkDice      bool
-		wantGameStatus *gameStatus
+		wantGameStatus *GameStatus
 	}{
 		{
 			tag: "Out empty house",
@@ -105,7 +105,7 @@ func TestOut(t *testing.T) {
 				moves: []int{3, 5},
 			},
 			from: 2,
-			wantGameStatus: &gameStatus{
+			wantGameStatus: &GameStatus{
 				Turn: 1,
 				Board: [][]*entity.Piece{
 					{}, {testBlackPiece}, {}, {}, {},
@@ -124,7 +124,7 @@ func TestOut(t *testing.T) {
 				moves: []int{1},
 			},
 			from: 19,
-			wantGameStatus: &gameStatus{
+			wantGameStatus: &GameStatus{
 				Turn: 1,
 				Board: [][]*entity.Piece{
 					{}, {}, {}, {}, {},

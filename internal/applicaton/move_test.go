@@ -7,7 +7,7 @@ import (
 )
 
 func TestMove(t *testing.T) {
-	
+
 	board, err := entity.NewBoard(10)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
@@ -15,7 +15,6 @@ func TestMove(t *testing.T) {
 	board.Put(8, testWhitePiece)
 	board.Put(1, testBlackPiece)
 
-	
 	gameController := &gameController{
 		turn:  1,
 		dice:  testDice,
@@ -30,7 +29,7 @@ func TestMove(t *testing.T) {
 		to, from       int
 		wantErr        error
 		checkDice      bool
-		wantGameStatus *gameStatus
+		wantGameStatus *GameStatus
 	}{
 		{
 			tag:     "Try move empty house",
@@ -66,7 +65,7 @@ func TestMove(t *testing.T) {
 			tag:  "valid move without turn change",
 			from: 8,
 			to:   7,
-			wantGameStatus: &gameStatus{
+			wantGameStatus: &GameStatus{
 				Turn:  1,
 				Dices: []int{3},
 				Board: [][]*entity.Piece{
@@ -79,7 +78,7 @@ func TestMove(t *testing.T) {
 			from:      7,
 			to:        4,
 			checkDice: false,
-			wantGameStatus: &gameStatus{
+			wantGameStatus: &GameStatus{
 				Turn: 2,
 				Board: [][]*entity.Piece{
 					{}, {testBlackPiece}, {}, {}, {testWhitePiece}, {}, {}, {}, {}, {},

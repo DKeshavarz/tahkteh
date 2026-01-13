@@ -8,7 +8,7 @@ import (
 
 var (
 	testWhitePiece, testBlackPiece *entity.Piece
-	testDice *entity.Dice
+	testDice                       *entity.Dice
 )
 
 func TestMain(m *testing.M) {
@@ -28,7 +28,6 @@ func TestMain(m *testing.M) {
 		log.Fatalf("expected err be nil but get [%s]", err)
 	}
 
-
 	m.Run()
 }
 func equalSlice(a, b []int) bool {
@@ -44,7 +43,7 @@ func equalSlice(a, b []int) bool {
 	return true
 }
 
-func isEqualGameStatus(a, b *gameStatus, checkDice bool) bool {
+func isEqualGameStatus(a, b *GameStatus, checkDice bool) bool {
 	if a == nil || b == nil {
 		return false
 	}
@@ -53,7 +52,7 @@ func isEqualGameStatus(a, b *gameStatus, checkDice bool) bool {
 		return false
 	}
 
-	if checkDice && !equalSlice(a.Dices, b.Dices){
+	if checkDice && !equalSlice(a.Dices, b.Dices) {
 		return false
 	}
 
@@ -71,7 +70,7 @@ func creatPiece(count int, color entity.Color) (res []*entity.Piece) {
 	return
 }
 
-func isEqualBoards(a, b [][]*entity.Piece) bool{
+func isEqualBoards(a, b [][]*entity.Piece) bool {
 	if len(a) != len(b) {
 		return false
 	}
