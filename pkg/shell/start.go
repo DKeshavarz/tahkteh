@@ -15,3 +15,7 @@ func (s *shell) Start() error {
 	}
 	return nil
 }
+
+func (s *shell) On(command string,fn HandlerFunc){
+	s.commands[command] = fn
+}

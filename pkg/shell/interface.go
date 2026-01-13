@@ -1,11 +1,12 @@
 package shell
 
+type HandlerFunc func (c *Context) error
+
 type Shell interface {
 	Start() error
+	On(command string,fn HandlerFunc)
 }
 
-type shell struct{}
-
-func New() Shell {
-	return &shell{}
+type Context interface {
+	String() error
 }

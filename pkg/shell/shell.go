@@ -7,6 +7,16 @@ import (
 	"strings"
 )
 
+type shell struct{
+	commands map[string]HandlerFunc
+}
+
+func New() Shell {
+	return &shell{}
+}
+
+// ---------- helpers ---------------------
+
 func (s *shell) read() (str string) {
 	reader := bufio.NewReader(os.Stdin)
 	text, _ := reader.ReadString('\n')
