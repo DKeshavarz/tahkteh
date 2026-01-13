@@ -4,18 +4,19 @@ import (
 	"errors"
 	"fmt"
 	app "tahkteh/internal/applicaton"
+	"tahkteh/internal/delivery/viewer"
 	"tahkteh/pkg/shell"
 )
 
 type handler struct {
 	game   app.GameController
-	viewer *boardViewer
+	viewer viewer.Board
 }
 
 func newHandler(gc app.GameController) *handler {
 	return &handler{
 		game:   gc,
-		viewer: NewBoardViewer(),
+		viewer: viewer.NewBoard(),
 	}
 }
 

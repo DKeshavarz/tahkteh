@@ -1,4 +1,4 @@
-package delivery
+package viewer
 
 import (
 	"slices"
@@ -6,7 +6,7 @@ import (
 	"tahkteh/internal/entity"
 )
 
-type boardViewer struct {
+type board struct {
 	board     [][]*entity.Piece
 	houseSize int
 	pageSize  int
@@ -15,9 +15,9 @@ type boardViewer struct {
 	palet     [][][]byte
 }
 
-func NewBoardViewer() *boardViewer {
+func NewBoard() Board {
 	pageSize := 6
-	return &boardViewer{
+	return &board{
 		board:     nil,
 		houseSize: 5,
 		pageSize:  pageSize,
@@ -26,7 +26,7 @@ func NewBoardViewer() *boardViewer {
 	}
 }
 
-func (b *boardViewer) Show(board [][]*entity.Piece) (res string) {
+func (b *board) Show(board [][]*entity.Piece) (res string) {
 	b.board = board
 	//TODO: what shoud i do about fuking side effect ?
 	b.createPalet()
@@ -37,10 +37,10 @@ func (b *boardViewer) Show(board [][]*entity.Piece) (res string) {
 
 	b.sepratePages()
 
-	return b.String()
+	return b.string()
 }
 
-func (b *boardViewer) createPalet() {
+func (b *board) createPalet() {
 	arr := make([][][]byte, b.high)
 	for i := range b.high {
 
@@ -57,7 +57,7 @@ func (b *boardViewer) createPalet() {
 	b.palet = arr
 }
 
-func (b *boardViewer) PutPieces() {
+func (b *board) PutPieces() {
 	for house := range b.width {
 		for cnt := range b.board[house] {
 			b.palet[b.high-cnt-1][b.width-house-1][b.houseSize/2] = 'O'
@@ -71,7 +71,7 @@ func (b *boardViewer) PutPieces() {
 	}
 }
 
-func (b *boardViewer) createMargin() {
+func (b *board) createMargin() {
 	var numUp, numDown, diff [][]byte
 	var tmp []byte
 
@@ -88,7 +88,7 @@ func (b *boardViewer) createMargin() {
 	b.palet = slices.Concat([][][]byte{numUp, diff}, b.palet, [][][]byte{diff, numDown})
 }
 
-func (b *boardViewer) sepratePages() {
+func (b *board) sepratePages() {
 	seprator := make([]byte, b.houseSize)
 	seprator[0] = '|'
 	seprator[len(seprator)-1] = '|'
@@ -100,7 +100,7 @@ func (b *boardViewer) sepratePages() {
 	}
 }
 
-func (b *boardViewer) String() (res string) {
+func (b *board) string() (res string) {
 	for i := range b.palet {
 		for j := range b.palet[i] {
 			res += string(b.palet[i][j])
