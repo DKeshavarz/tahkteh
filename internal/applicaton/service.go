@@ -27,7 +27,7 @@ func New() GameController {
 
 // ------------- helper --------------------
 func defaultBoard() *entity.Board {
-	board, err := entity.NewBoard(4 * 6)
+	board, err := entity.NewBoard(4*6, []int{0, 1, 2, 3, 4, 5}, []int{18, 19, 20, 21, 22, 23})
 	if err != nil {
 		log.Fatal(err)
 	}

@@ -8,7 +8,7 @@ import (
 
 func TestMove(t *testing.T) {
 
-	board, err := entity.NewBoard(10)
+	board, err := entity.NewBoard(10, nil, nil)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
