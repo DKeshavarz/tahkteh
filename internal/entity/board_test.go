@@ -200,6 +200,11 @@ func TestMove(t *testing.T) {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
 
+	err = board.Put(0, blackPiece)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
 	err = board.Put(1, whitePiece)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
@@ -255,15 +260,28 @@ func TestMove(t *testing.T) {
 			wantErr: ErrInvliadRequest,
 		},
 		{
-			tag:   "valid move",
+			tag:   "valid move whitout hiting",
 			from:  1,
 			to:    2,
 			color: White,
 			wantBoard: &Board{
 				size: 5,
 				places: [][]*Piece{
-					{blackPiece}, {}, {whitePiece}, {}, {},
+					{blackPiece, blackPiece}, {}, {whitePiece}, {}, {},
 				},
+			},
+		},
+		{
+			tag:   "valid move whit hiting",
+			from:  0,
+			to:    2,
+			color: Black,
+			wantBoard: &Board{
+				size: 5,
+				places: [][]*Piece{
+					{blackPiece}, {}, {blackPiece}, {}, {},
+				},
+				whiteOuts: []*Piece{whitePiece},
 			},
 		},
 	}
