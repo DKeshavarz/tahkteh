@@ -8,6 +8,7 @@ type GameController interface {
 	RegisterPlayer(player1, player2 string) (*GameStatus, error)
 	Move(from, to int) (*GameStatus, error)
 	Out(from int) (*GameStatus, error)
+	In(to int) (*GameStatus, error)
 }
 
 var (
