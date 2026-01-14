@@ -85,3 +85,37 @@ func TestPut_differntColorNotStack(t *testing.T) {
 	}
 }
 
+func TestPut_diferentColorsHit(t *testing.T) {
+	blackPiece, err := entity.NewPiece(entity.Black)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	whitePiece, err := entity.NewPiece(entity.White)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	b, err := NewBoard(20, nil, nil)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	err = b.Put(0, blackPiece)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	err = b.Put(0, whitePiece)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	if len(b.blackOuts) != 1 && *b.blackOuts[0] == *blackPiece {
+		t.Fatalf("expected black piece moved out but outs ar [%v]", b.blackOuts)
+	}
+
+	if len(b.places[0]) != 0 && *b.places[0][0] != *whitePiece {
+		t.Fatal("expected white piece in place but not!")
+	}
+}
