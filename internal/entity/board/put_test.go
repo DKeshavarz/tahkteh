@@ -7,11 +7,6 @@ import (
 )
 
 func TestPut_basic(t *testing.T) {
-	blackPiece, err := entity.NewPiece(entity.Black)
-	if err != nil {
-		t.Fatalf("expected err be nil but get [%s]", err)
-	}
-
 	tests := []struct {
 		tag     string
 		place   int
@@ -49,32 +44,17 @@ func TestPut_basic(t *testing.T) {
 }
 
 func TestPut_differntColorNotStack(t *testing.T) {
-	blackPiece, err := entity.NewPiece(entity.Black)
-	if err != nil {
-		t.Fatalf("expected err be nil but get [%s]", err)
-	}
-
-	whitePiece1, err := entity.NewPiece(entity.White)
-	if err != nil {
-		t.Fatalf("expected err be nil but get [%s]", err)
-	}
-
-	whitePiece2, err := entity.NewPiece(entity.White)
-	if err != nil {
-		t.Fatalf("expected err be nil but get [%s]", err)
-	}
-
 	b, err := NewBoard(20, nil, nil)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
 
-	err = b.Put(0, whitePiece1)
+	err = b.Put(0, whitePiece)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
 
-	err = b.Put(0, whitePiece2)
+	err = b.Put(0, whitePiece)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
@@ -86,16 +66,6 @@ func TestPut_differntColorNotStack(t *testing.T) {
 }
 
 func TestPut_diferentColorsHit(t *testing.T) {
-	blackPiece, err := entity.NewPiece(entity.Black)
-	if err != nil {
-		t.Fatalf("expected err be nil but get [%s]", err)
-	}
-
-	whitePiece, err := entity.NewPiece(entity.White)
-	if err != nil {
-		t.Fatalf("expected err be nil but get [%s]", err)
-	}
-
 	b, err := NewBoard(20, nil, nil)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)

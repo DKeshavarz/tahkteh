@@ -47,16 +47,6 @@ func TestValidPlace(t *testing.T) {
 }
 
 func TestHaveOut(t *testing.T) {
-	blackPiece, err := entity.NewPiece(entity.Black)
-	if err != nil {
-		t.Fatalf("expected err be nil but get [%s]", err)
-	}
-
-	whitePiece, err := entity.NewPiece(entity.White)
-	if err != nil {
-		t.Fatalf("expected err be nil but get [%s]", err)
-	}
-
 	tests := []struct {
 		tag      string
 		board    *Board

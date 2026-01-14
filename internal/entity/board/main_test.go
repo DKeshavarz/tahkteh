@@ -1,6 +1,30 @@
 package board
 
-import "fmt"
+import (
+	"fmt"
+	"log"
+	"tahkteh/internal/entity"
+	"testing"
+)
+
+var (
+	blackPiece *entity.Piece
+	whitePiece *entity.Piece
+)
+
+func TestMain(m *testing.M) {
+	var err error
+	blackPiece, err = entity.NewPiece(entity.Black)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	whitePiece, err = entity.NewPiece(entity.White)
+	if err != nil {
+		log.Fatal(err)
+	}
+	m.Run()
+}
 
 func isEqualBoard(a, b *Board) bool {
 	if a == nil || b == nil {

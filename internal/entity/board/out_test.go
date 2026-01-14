@@ -12,16 +12,6 @@ func TestOut(t *testing.T) {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
 
-	blackPiece, err := entity.NewPiece(entity.Black)
-	if err != nil {
-		t.Fatalf("expected err be nil but get [%s]", err)
-	}
-
-	whitePiece, err := entity.NewPiece(entity.White)
-	if err != nil {
-		t.Fatalf("expected err be nil but get [%s]", err)
-	}
-
 	err = board.Put(0, blackPiece)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
