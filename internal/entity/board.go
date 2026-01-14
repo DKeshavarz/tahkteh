@@ -1,14 +1,18 @@
 package entity
 
-import "fmt"
+import (
+	"fmt"
+)
 
 type Board struct {
-	size   int
-	places [][]*Piece
+	size      int
+	whiteHome []int
+	blackHome []int
+	places    [][]*Piece
 }
 
 // Use builder disghn patter
-func NewBoard(size int) (*Board, error) {
+func NewBoard(size int, whitehome, blackHome []int) (*Board, error) {
 	if size <= 0 {
 		return nil, fmt.Errorf("[%w], borad size must be positive", ErrInvlidArgument)
 	}
@@ -16,6 +20,19 @@ func NewBoard(size int) (*Board, error) {
 	for range size {
 		arr = append(arr, make([]*Piece, 0))
 	}
+
+	for _, val := range whitehome {
+		if !(0 <= val && val < size) {
+			return nil, fmt.Errorf("[%w], bhose should be on board", ErrInvlidArgument)
+		}
+	}
+
+	for _, val := range blackHome {
+		if !(0 <= val && val < size) {
+			return nil, fmt.Errorf("[%w], bhose should be on board", ErrInvlidArgument)
+		}
+	}
+
 	return &Board{
 		size:   size,
 		places: arr,

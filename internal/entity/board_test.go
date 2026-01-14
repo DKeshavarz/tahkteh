@@ -10,6 +10,8 @@ func TestNewBoard(t *testing.T) {
 	tests := []struct {
 		tag       string
 		size      int
+		whiteHome []int
+		blackHome []int
 		wantErr   error
 		wantBoard *Board
 	}{
@@ -19,8 +21,22 @@ func TestNewBoard(t *testing.T) {
 			wantErr: ErrInvlidArgument,
 		},
 		{
+			tag:     "invalid white home",
+			size:    2,
+			whiteHome: []int{5},
+			wantErr: ErrInvlidArgument,
+		},
+		{
+			tag:     "invalid black home",
+			size:    2,
+			blackHome: []int{5},
+			wantErr: ErrInvlidArgument,
+		},
+		{
 			tag:  "valid board",
 			size: 5,
+			whiteHome: []int{0},
+			blackHome: []int{4},
 			wantBoard: &Board{
 				size:   5,
 				places: make([][]*Piece, 5),
@@ -31,7 +47,7 @@ func TestNewBoard(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.tag, func(t *testing.T) {
 
-			board, err := NewBoard(tc.size)
+			board, err := NewBoard(tc.size, tc.whiteHome, tc.blackHome)
 
 			if tc.wantErr != nil {
 				if !errors.Is(err, tc.wantErr) {
@@ -75,7 +91,7 @@ func TestPut_basic(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.tag, func(t *testing.T) {
-			b, err := NewBoard(20)
+			b, err := NewBoard(20, nil, nil)
 			if err != nil {
 				t.Fatalf("expected err be nil but get [%s]", err)
 			}
@@ -100,7 +116,7 @@ func TestPut_diferentColors(t *testing.T) {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
 
-	b, err := NewBoard(20)
+	b, err := NewBoard(20, nil, nil)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
@@ -118,7 +134,7 @@ func TestPut_diferentColors(t *testing.T) {
 }
 
 func TestMove(t *testing.T) {
-	board, err := NewBoard(5)
+	board, err := NewBoard(5, nil, nil)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
@@ -228,7 +244,7 @@ func TestMove(t *testing.T) {
 }
 
 func TestOut(t *testing.T) {
-	board, err := NewBoard(3)
+	board, err := NewBoard(3, nil, nil)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
@@ -325,7 +341,7 @@ func TestOut(t *testing.T) {
 }
 
 func TestValidPlace(t *testing.T) {
-	board, err := NewBoard(3)
+	board, err := NewBoard(3, nil, nil)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
@@ -336,23 +352,23 @@ func TestValidPlace(t *testing.T) {
 		expected bool
 	}{
 		{
-			tag: "Negetive",
-			house: -1,
+			tag:      "Negetive",
+			house:    -1,
 			expected: false,
 		},
 		{
-			tag: "Zero",
-			house: 0,
+			tag:      "Zero",
+			house:    0,
 			expected: true,
 		},
 		{
-			tag: "Board size",
-			house: 3,
+			tag:      "Board size",
+			house:    3,
 			expected: false,
 		},
 		{
-			tag: "valid",
-			house: 2,
+			tag:      "valid",
+			house:    2,
 			expected: true,
 		},
 	}
@@ -386,5 +402,27 @@ func isEqualBoard(a, b *Board) bool {
 			}
 		}
 	}
+
+	if equal := isEqualSlice(a.whiteHome, b.whiteHome); !equal {
+		return false
+	}
+
+	if equal := isEqualSlice(a.blackHome, b.blackHome); !equal {
+		return false
+	}
+	return true
+}
+
+func isEqualSlice(a, b []int) bool {
+	if len(a) != len(b) {
+		return false
+	}
+
+	for i := range a {
+		if a[i] != b[i] {
+			return false
+		}
+	}
+
 	return true
 }
