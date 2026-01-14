@@ -40,6 +40,8 @@ func TestNewBoard(t *testing.T) {
 			wantBoard: &Board{
 				size:   5,
 				places: make([][]*Piece, 5),
+				whiteHome: []int{0},
+				blackHome: []int{4},
 			},
 		},
 	}

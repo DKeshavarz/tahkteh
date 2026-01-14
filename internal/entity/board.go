@@ -36,6 +36,8 @@ func NewBoard(size int, whitehome, blackHome []int) (*Board, error) {
 	return &Board{
 		size:   size,
 		places: arr,
+		blackHome: blackHome,
+		whiteHome: whitehome,
 	}, nil
 }
 
