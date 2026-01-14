@@ -74,7 +74,7 @@ func TestMove(t *testing.T) {
 			},
 		},
 		{
-			tag:       "valid move wit turn change",
+			tag:       "valid move with turn change",
 			from:      7,
 			to:        4,
 			checkDice: false,
@@ -113,5 +113,26 @@ func TestMove(t *testing.T) {
 }
 
 func TestMove_MoveWhenHaveOut(t *testing.T) {
+	board, err := entity.NewBoard(10, nil, nil)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+	board.Put(1, testWhitePiece)
+	board.Put(1, testBlackPiece)
+	board.Put(5, testWhitePiece)
 
+	gameController := &gameController{
+		turn:  1,
+		dice:  testDice,
+		board: board,
+		moves: []int{3, 1},
+	}
+
+	var servie GameController
+	servie = gameController
+
+	_, err = servie.Move(5, 4)
+	if !errors.Is(err, ErrInvalidRequest) {
+		t.Fatalf("expected error be [%s] but get [%s]",ErrInvalidRequest, err)
+	}
 }
