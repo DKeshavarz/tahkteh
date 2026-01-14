@@ -8,19 +8,26 @@ import (
 
 func TestOut(t *testing.T) {
 	//Use builder disghn patter
-	board1, err := entity.NewBoard(24)
+	board1, err := entity.NewBoard(20, []int{0, 1, 2, 3, 4}, []int{19, 18, 17, 16, 15})
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
 	board1.Put(1, testBlackPiece)
 	board1.Put(2, testWhitePiece)
 
-	board2, err := entity.NewBoard(24)
+	board2, err := entity.NewBoard(20, []int{0, 1, 2, 3, 4}, []int{19, 18, 17, 16, 15})
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
 	board2.Put(19, testBlackPiece)
 	board2.Put(18, testWhitePiece)
+
+	deafaultBoard, err := entity.NewBoard(24, []int{0, 1, 2, 3, 4, 5}, []int{18, 19, 20, 21, 22, 23})
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+	deafaultBoard.Put(0, testBlackPiece)
+	deafaultBoard.Put(2, testWhitePiece)
 
 	tests := []struct {
 		tag            string
@@ -133,6 +140,36 @@ func TestOut(t *testing.T) {
 					{}, {}, {}, {testWhitePiece}, {},
 				},
 			},
+		},
+		{
+			tag: "Valid white move on deafault and turn change",
+			gameController: &gameController{
+				turn:  1,
+				board: deafaultBoard,
+				dice:  testDice,
+				moves: []int{3},
+			},
+			from: 2,
+			wantGameStatus: &GameStatus{
+				Turn: 2,
+				Board: [][]*entity.Piece{
+					{testBlackPiece}, {}, {}, {}, {}, {},
+					{}, {}, {}, {}, {}, {},
+					{}, {}, {}, {}, {}, {},
+					{}, {}, {}, {}, {}, {},
+				},
+			},
+		},
+		{
+			tag: "Invalid black move on deafault not home",
+			gameController: &gameController{
+				turn:  2,
+				board: deafaultBoard,
+				dice:  testDice,
+				moves: []int{1},
+			},
+			from: 0,
+			wantErr: ErrInvalidRequest,
 		},
 	}
 

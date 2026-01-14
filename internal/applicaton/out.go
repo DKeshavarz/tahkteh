@@ -13,11 +13,11 @@ func (g *gameController) Out(from int) (*GameStatus, error) {
 	}
 
 	if g.turn == 1 {
-		if ok := g.CheckAllHome([]int{0, 1, 2, 3, 4}, entity.White); !ok {
+		if ok := g.CheckAllHome(g.board.WhiteHome(), entity.White); !ok {
 			return nil, fmt.Errorf("[%w] make all of your pieces at home", ErrInvalidRequest)
 		}
 	} else {
-		if ok := g.CheckAllHome([]int{19, 18, 17, 16, 15}, entity.Black); !ok {
+		if ok := g.CheckAllHome(g.board.BlackHome(), entity.Black); !ok {
 			return nil, fmt.Errorf("[%w] make all of your pieces at home", ErrInvalidRequest)
 		}
 	}
