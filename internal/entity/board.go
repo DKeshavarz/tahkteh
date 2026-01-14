@@ -107,6 +107,14 @@ func (b *Board) Out(from int, color Color) error {
 	return nil
 }
 
+func (b *Board) WhiteHome() []int {
+	return b.whiteHome
+}
+
+func (b *Board) BlackHome() []int {
+	return b.blackHome
+}
+
 // --------------------------------------------------------
 func (b *Board) validPlace(house int) bool {
 	return 0 <= house && house < b.size
