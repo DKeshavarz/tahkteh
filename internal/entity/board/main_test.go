@@ -1,9 +1,9 @@
 package board
 
 import (
-	"fmt"
 	"log"
 	"tahkteh/internal/entity"
+	"tahkteh/pkg/helper"
 	"testing"
 )
 
@@ -35,35 +35,35 @@ func isEqualBoard(a, b *Board) bool {
 		return false
 	}
 
-	for i := range a.size {
-		if len(a.places[i]) != len(b.places[i]) {
-			return false
-		}
-		for j := range a.places[i] {
-			if a.places[i][j] != b.places[i][j] {
-				fmt.Println("differnt")
-				return false
-			}
-		}
-	}
-
-	if equal := isEqualSlice(a.whiteHome, b.whiteHome); !equal {
+	if equal := helper.IsEqualBoards(a.places, b.places); !equal {
 		return false
 	}
 
-	if equal := isEqualSlice(a.blackHome, b.blackHome); !equal {
+	if equal := helper.IsEqualSlice(a.whiteHome, b.whiteHome); !equal {
+		return false
+	}
+
+	if equal := helper.IsEqualSlice(a.blackHome, b.blackHome); !equal {
+		return false
+	}
+
+	if equal := isEqualPieces(a.blackOuts, b.blackOuts); !equal {
+		return false
+	}
+
+	if equal := isEqualPieces(a.whiteOuts, b.whiteOuts); !equal {
 		return false
 	}
 	return true
 }
 
-func isEqualSlice(a, b []int) bool {
+func isEqualPieces(a, b []*entity.Piece) bool {
 	if len(a) != len(b) {
 		return false
 	}
 
 	for i := range a {
-		if a[i] != b[i] {
+		if *a[i] != *b[i] {
 			return false
 		}
 	}
