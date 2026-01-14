@@ -21,25 +21,25 @@ func TestNewBoard(t *testing.T) {
 			wantErr: ErrInvlidArgument,
 		},
 		{
-			tag:     "invalid white home",
-			size:    2,
+			tag:       "invalid white home",
+			size:      2,
 			whiteHome: []int{5},
-			wantErr: ErrInvlidArgument,
+			wantErr:   ErrInvlidArgument,
 		},
 		{
-			tag:     "invalid black home",
-			size:    2,
+			tag:       "invalid black home",
+			size:      2,
 			blackHome: []int{5},
-			wantErr: ErrInvlidArgument,
+			wantErr:   ErrInvlidArgument,
 		},
 		{
-			tag:  "valid board",
-			size: 5,
+			tag:       "valid board",
+			size:      5,
 			whiteHome: []int{0},
 			blackHome: []int{4},
 			wantBoard: &Board{
-				size:   5,
-				places: make([][]*Piece, 5),
+				size:      5,
+				places:    make([][]*Piece, 5),
 				whiteHome: []int{0},
 				blackHome: []int{4},
 			},
@@ -107,7 +107,7 @@ func TestPut_basic(t *testing.T) {
 	}
 }
 
-func TestPut_diferentColors(t *testing.T) {
+func TestPut_diferentColorsHit(t *testing.T) {
 	blackPiece, err := NewPiece(Black)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
@@ -129,9 +129,53 @@ func TestPut_diferentColors(t *testing.T) {
 	}
 
 	err = b.Put(0, whitePiece)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	if len(b.blackOuts) != 1 && *b.blackOuts[0] == *blackPiece {
+		t.Fatalf("expected black piece moved out but outs ar [%v]", b.blackOuts)
+	}
+
+	if len(b.places[0]) != 0 && *b.places[0][0] != *whitePiece {
+		t.Fatal("expected white piece in place but not!")
+	}
+}
+
+func TestPut_differntColorNotStack(t *testing.T) {
+	blackPiece, err := NewPiece(Black)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	whitePiece1, err := NewPiece(White)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	whitePiece2, err := NewPiece(White)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	b, err := NewBoard(20, nil, nil)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	err = b.Put(0, whitePiece1)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	err = b.Put(0, whitePiece2)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	err = b.Put(0, blackPiece)
 	if !errors.Is(err, ErrInvliadRequest) {
-		t.Fatalf("expected error be [%s] but get [%s]",
-			ErrInvliadRequest, err)
+		t.Fatalf("expected err be [%s]  but get [%s]", ErrInvliadRequest, err)
 	}
 }
 

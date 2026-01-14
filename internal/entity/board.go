@@ -9,6 +9,9 @@ type Board struct {
 	whiteHome []int
 	blackHome []int
 	places    [][]*Piece
+
+	whiteOuts []*Piece
+	blackOuts []*Piece
 }
 
 // Use builder disghn patter
@@ -48,8 +51,19 @@ func (b *Board) Put(house int, p *Piece) error {
 
 	if len(b.places[house]) > 0 {
 		if b.places[house][0].color != p.color {
-			return fmt.Errorf("[%w] can't stack pieces with different color", ErrInvliadRequest)
-		}
+			if len(b.places[house]) != 1 {
+				return fmt.Errorf("[%w] can't stack pieces with different color", ErrInvliadRequest)
+			} else {
+				removePiece := b.places[house][0]
+				b.places[house] = nil
+
+				if removePiece.color == Black {
+					b.blackOuts = append(b.blackOuts, removePiece)
+				} else {
+					b.whiteOuts = append(b.whiteOuts, removePiece)
+				}
+			}
+		} 
 	}
 
 	b.places[house] = append(b.places[house], p)
