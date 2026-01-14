@@ -12,6 +12,6 @@ var (
 var (
 	validColors = []Color{Black, White}
 )
-func (c Color) validate() bool {
+func (c Color) Validate() bool {
 	return slices.Contains(validColors, c)
 }

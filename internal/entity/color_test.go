@@ -29,7 +29,7 @@ func TestColorValidate(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.tag, func(t *testing.T) {
-			resault := tc.color.validate()
+			resault := tc.color.Validate()
 			if resault != tc.want {
 				t.Fatal("expected to be ", tc.want, " but got ", resault)
 			}

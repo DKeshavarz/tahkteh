@@ -7,7 +7,7 @@ type Piece struct {
 }
 
 func NewPiece(c Color) (*Piece, error){
-	if !c.validate() {
+	if !c.Validate() {
 		return nil, fmt.Errorf("[%w] invliad color", ErrInvlidArgument)
 	}
 	return &Piece{

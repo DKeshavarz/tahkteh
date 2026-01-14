@@ -8,7 +8,7 @@ type Player struct {
 }
 
 func NewPlayer(name string, color Color) (*Player, error){
-	if !color.validate() {
+	if !color.Validate() {
 		return nil, fmt.Errorf("[%w] invalid color", ErrInvlidArgument)
 	}
 
