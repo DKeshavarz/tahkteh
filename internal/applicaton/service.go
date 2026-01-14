@@ -3,12 +3,13 @@ package applicaton
 import (
 	"log"
 	"tahkteh/internal/entity"
+	"tahkteh/internal/entity/board"
 )
 
 type gameController struct {
 	turn    int
 	players [2]*entity.Player
-	board   *entity.Board
+	board   *board.Board
 	dice    *entity.Dice
 	moves   []int
 }
@@ -26,8 +27,8 @@ func New() GameController {
 }
 
 // ------------- helper --------------------
-func defaultBoard() *entity.Board {
-	board, err := entity.NewBoard(4*6, []int{0, 1, 2, 3, 4, 5}, []int{18, 19, 20, 21, 22, 23})
+func defaultBoard() *board.Board {
+	board, err := board.NewBoard(4*6, []int{0, 1, 2, 3, 4, 5}, []int{18, 19, 20, 21, 22, 23})
 	if err != nil {
 		log.Fatal(err)
 	}

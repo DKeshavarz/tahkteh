@@ -3,12 +3,13 @@ package applicaton
 import (
 	"errors"
 	"tahkteh/internal/entity"
+	"tahkteh/internal/entity/board"
 	"testing"
 )
 
 func TestMove(t *testing.T) {
 
-	board, err := entity.NewBoard(10, nil, nil)
+	board, err := board.NewBoard(10, nil, nil)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
@@ -113,7 +114,7 @@ func TestMove(t *testing.T) {
 }
 
 func TestMove_MoveWhenHaveOut(t *testing.T) {
-	board, err := entity.NewBoard(10, nil, nil)
+	board, err := board.NewBoard(10, nil, nil)
 	if err != nil {
 		t.Fatalf("expected err be nil but get [%s]", err)
 	}
