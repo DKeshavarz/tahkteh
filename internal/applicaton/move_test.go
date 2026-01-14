@@ -111,3 +111,7 @@ func TestMove(t *testing.T) {
 		})
 	}
 }
+
+func TestMove_MoveWhenHaveOut(t *testing.T) {
+
+}

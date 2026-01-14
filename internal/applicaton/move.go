@@ -19,6 +19,10 @@ func (g *gameController) Move(from, to int) (*GameStatus, error) {
 		color = entity.Black
 	}
 
+	if exist := g.board.HaveOut(color); exist {
+		return nil, fmt.Errorf("[%w] first put you piece in", ErrInvalidRequest)
+	}
+
 	distance := from - to
 	if distance < 0 {
 		distance = -distance
