@@ -19,9 +19,9 @@ func NewBoard() Board {
 	pageSize := 6
 	return &board{
 		board:     nil,
-		houseSize: 5,
+		houseSize: 10,
 		pageSize:  pageSize,
-		high:      17,
+		high:      20,
 		width:     pageSize * 2,
 	}
 }
@@ -59,14 +59,25 @@ func (b *board) createPalet() {
 
 func (b *board) PutPieces() {
 	for house := range b.width {
-		for cnt := range b.board[house] {
-			b.palet[b.high-cnt-1][b.width-house-1][b.houseSize/2] = 'O'
+		for cnt, piece := range b.board[house] {
+			if piece.Color() == entity.White {
+
+				b.palet[b.high-cnt-1][b.width-house-1][b.houseSize/2] = 'W'
+			} else {
+
+				b.palet[b.high-cnt-1][b.width-house-1][b.houseSize/2] = 'B'
+			}
 		}
 	}
 
 	for house := b.width; house < 2*b.width; house++ {
-		for cnt := range b.board[house] {
-			b.palet[cnt][house-b.width][b.houseSize/2] = 'O'
+		for cnt, piece := range b.board[house] {
+			if piece.Color() == entity.White {
+				b.palet[cnt][house-b.width][b.houseSize/2] = 'W'
+			} else {
+				b.palet[cnt][house-b.width][b.houseSize/2] = 'B'
+			}
+
 		}
 	}
 }
