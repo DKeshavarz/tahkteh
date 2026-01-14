@@ -445,6 +445,57 @@ func TestValidPlace(t *testing.T) {
 	}
 }
 
+func TestHaveOut(t *testing.T) {
+	blackPiece, err := NewPiece(Black)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	whitePiece, err := NewPiece(White)
+	if err != nil {
+		t.Fatalf("expected err be nil but get [%s]", err)
+	}
+
+	tests := []struct {
+		tag      string
+		board    *Board
+		color    Color
+		expected bool
+	}{
+		{
+			tag: "Have white out",
+			board: &Board{
+				whiteOuts: []*Piece{whitePiece},
+			},
+			color: White,
+			expected: true,
+		},
+		{
+			tag: "No white out",
+			board: &Board{
+				blackOuts: []*Piece{blackPiece},
+			},
+			color: White,
+			expected: false,
+		},
+		{
+			tag: "Have black",
+			board: &Board{
+				blackOuts: []*Piece{blackPiece},
+			},
+			color: Black,
+			expected: true,
+		},
+	}
+
+	for _, tc := range tests {
+		got := tc.board.HaveOut(tc.color)
+		if tc.expected != got {
+			t.Fatal("expected ", tc.expected, " but get ", got)
+		}
+	}
+}
+
 // -------- helper -------------
 func isEqualBoard(a, b *Board) bool {
 	if a == nil || b == nil {

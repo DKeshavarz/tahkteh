@@ -131,6 +131,13 @@ func (b *Board) BlackHome() []int {
 	return b.blackHome
 }
 
+func (b *Board) HaveOut(c Color) bool {
+	if c == White{
+		return len(b.whiteOuts) > 0
+	}
+	return len(b.blackOuts) > 0
+}
+
 // --------------------------------------------------------
 func (b *Board) validPlace(house int) bool {
 	return 0 <= house && house < b.size
