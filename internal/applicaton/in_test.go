@@ -62,13 +62,13 @@ func TestIn(t *testing.T) {
 				board: board,
 				moves: []int{2, 4},
 			},
-			to:      1,
+			to:      8,
 			wantGameStatus: &GameStatus{
 				Turn: 1,
 				Dices: []int{4},
 				Board: [][]*entity.Piece{
-					{testWhitePiece}, {testWhitePiece}, {}, {}, {},
-					{}, {}, {}, {}, {},
+					{testWhitePiece}, {}, {}, {}, {},
+					{}, {}, {}, {testWhitePiece}, {},
 				},
 			},
 			checkDice: true,
@@ -79,14 +79,14 @@ func TestIn(t *testing.T) {
 				turn:  2,
 				dice:  testDice,
 				board: board,
-				moves: []int{1},
+				moves: []int{2},
 			},
-			to:      9,
+			to:      1,
 			wantGameStatus: &GameStatus{
 				Turn: 1,
 				Board: [][]*entity.Piece{
-					{testWhitePiece}, {testWhitePiece}, {}, {}, {},
-					{}, {}, {}, {}, {testBlackPiece},
+					{testWhitePiece}, {testBlackPiece}, {}, {}, {},
+					{}, {}, {}, {testWhitePiece}, {},
 				},
 			},
 			checkDice: false,
@@ -94,7 +94,7 @@ func TestIn(t *testing.T) {
 		{
 			tag: "Invalid move catch by board",
 			gameController: &gameController{
-				turn:  2,
+				turn:  1,
 				dice:  testDice,
 				board: board,
 				moves: []int{2},

@@ -7,18 +7,18 @@ import (
 )
 
 func (g *gameController) In(to int) (*GameStatus, error) {
-	if g.turn == 1 {
+	if g.turn == 2 {
 		if !slices.Contains(g.board.WhiteHome(), to) {
-			return nil, fmt.Errorf("[%w] you must go sit on your home", ErrInvalidRequest)
+			return nil, fmt.Errorf("[%w] you must go sit opponent home", ErrInvalidRequest)
 		}
 	} else {
 		if !slices.Contains(g.board.BlackHome(), to) {
-			return nil, fmt.Errorf("[%w] you must go sit on your home", ErrInvalidRequest)
+			return nil, fmt.Errorf("[%w] you must go sit on opponent home", ErrInvalidRequest)
 		}
 	}
 
 	house := to
-	if g.turn == 2 {
+	if g.turn == 1 {
 		house = len(g.board.Board()) - to
 	} else {
 		house = 1 + to
