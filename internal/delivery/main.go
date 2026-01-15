@@ -35,6 +35,11 @@ func Start(gc app.GameController) error {
 	terminal.On("out", handler.out)
 	terminal.On("o", handler.out)
 
+	terminal.On("inch", handler.increaseHight)
+	terminal.On("dech", handler.decreaseHight)
+	terminal.On("incw", handler.increaseWidth)
+	terminal.On("decw", handler.decreaseWidth)
+
 	return terminal.Start()
 }
 
