@@ -1,11 +1,13 @@
 package main
 
 import (
+	"tahkteh/internal/applicaton/agent"
 	app "tahkteh/internal/applicaton/game"
 	"tahkteh/internal/delivery"
 )
 
 func main() {
-	gc := app.New()
+	agent := agent.New()
+	gc := app.New(agent)
 	delivery.Start(gc)
 }

@@ -2,6 +2,7 @@ package game
 
 import (
 	"errors"
+	"tahkteh/internal/applicaton/agent"
 	"tahkteh/internal/entity"
 	"testing"
 )
@@ -41,7 +42,8 @@ func TestRegisterPlayer(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.tag, func(t *testing.T) {
-			service := New()
+			ai := agent.New()
+			service := New(ai)
 			gameStatus, err := service.RegisterPlayer(tc.player1, tc.player2)
 
 			if tc.wantErr != nil {

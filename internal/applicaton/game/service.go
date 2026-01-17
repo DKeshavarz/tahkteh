@@ -2,6 +2,7 @@ package game
 
 import (
 	"log"
+	"tahkteh/internal/applicaton/agent"
 	"tahkteh/internal/entity"
 	"tahkteh/internal/entity/board"
 )
@@ -12,9 +13,10 @@ type gameController struct {
 	board   *board.Board
 	dice    *entity.Dice
 	moves   []int
+	ai      agent.Agent
 }
 
-func New() GameController {
+func New(ai agent.Agent) GameController {
 	dice, err := entity.NewDice(1, 6)
 	if err != nil {
 		log.Fatal(err)
@@ -23,6 +25,7 @@ func New() GameController {
 		turn:  1,
 		dice:  dice,
 		board: defaultBoard(),
+		ai: ai,
 	}
 }
 
