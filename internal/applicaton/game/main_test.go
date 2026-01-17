@@ -1,4 +1,4 @@
-package applicaton
+package game
 
 import (
 	"log"

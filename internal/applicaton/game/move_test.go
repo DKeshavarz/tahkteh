@@ -1,4 +1,4 @@
-package applicaton
+package game
 
 import (
 	"errors"
@@ -134,6 +134,6 @@ func TestMove_MoveWhenHaveOut(t *testing.T) {
 
 	_, err = servie.Move(5, 4)
 	if !errors.Is(err, ErrInvalidRequest) {
-		t.Fatalf("expected error be [%s] but get [%s]",ErrInvalidRequest, err)
+		t.Fatalf("expected error be [%s] but get [%s]", ErrInvalidRequest, err)
 	}
 }

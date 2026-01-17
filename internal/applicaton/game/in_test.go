@@ -1,4 +1,4 @@
-package applicaton
+package game
 
 import (
 	"errors"
@@ -62,9 +62,9 @@ func TestIn(t *testing.T) {
 				board: board,
 				moves: []int{2, 4},
 			},
-			to:      8,
+			to: 8,
 			wantGameStatus: &GameStatus{
-				Turn: 1,
+				Turn:  1,
 				Dices: []int{4},
 				Board: [][]*entity.Piece{
 					{testWhitePiece}, {}, {}, {}, {},
@@ -81,7 +81,7 @@ func TestIn(t *testing.T) {
 				board: board,
 				moves: []int{2},
 			},
-			to:      1,
+			to: 1,
 			wantGameStatus: &GameStatus{
 				Turn: 1,
 				Board: [][]*entity.Piece{

@@ -1,4 +1,4 @@
-package applicaton
+package game
 
 import (
 	"fmt"
@@ -33,17 +33,17 @@ func (g *gameController) In(to int) (*GameStatus, error) {
 	if g.turn == 1 {
 		color = entity.White
 	}
-	if err :=g.board.In(to, color); err != nil {
+	if err := g.board.In(to, color); err != nil {
 		return nil, err
 	}
 
 	g.moves = append(g.moves[:index], g.moves[index+1:]...)
-	
+
 	if len(g.moves) == 0 {
 		g.swithTurn()
 	}
 	return &GameStatus{
-		Turn: g.turn,
+		Turn:  g.turn,
 		Dices: g.moves,
 		Board: g.board.Board(),
 	}, nil

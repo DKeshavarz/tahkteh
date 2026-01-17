@@ -1,7 +1,7 @@
 package main
 
 import (
-	app "tahkteh/internal/applicaton"
+	app "tahkteh/internal/applicaton/game"
 	"tahkteh/internal/delivery"
 )
 

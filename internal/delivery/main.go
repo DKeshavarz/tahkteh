@@ -3,7 +3,7 @@ package delivery
 import (
 	"errors"
 	"fmt"
-	app "tahkteh/internal/applicaton"
+	app "tahkteh/internal/applicaton/game"
 	"tahkteh/internal/delivery/viewer"
 	"tahkteh/pkg/shell"
 )
