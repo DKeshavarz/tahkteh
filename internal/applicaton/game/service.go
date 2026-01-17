@@ -8,12 +8,13 @@ import (
 )
 
 type gameController struct {
-	turn    int
-	players [2]*entity.Player
-	board   *board.Board
-	dice    *entity.Dice
-	moves   []int
-	ai      agent.Agent
+	turn       int
+	players    [2]*entity.Player
+	board      *board.Board
+	dice       *entity.Dice
+	moves      []int
+	ai         agent.Agent
+	usingAgent bool
 }
 
 func New(ai agent.Agent) GameController {
@@ -25,7 +26,7 @@ func New(ai agent.Agent) GameController {
 		turn:  1,
 		dice:  dice,
 		board: defaultBoard(),
-		ai: ai,
+		ai:    ai,
 	}
 }
 
