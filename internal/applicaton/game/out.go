@@ -2,7 +2,6 @@ package game
 
 import (
 	"fmt"
-	"slices"
 	"tahkteh/internal/entity"
 )
 
@@ -13,11 +12,11 @@ func (g *gameController) Out(from int) (*GameStatus, error) {
 	}
 
 	if g.turn == 1 {
-		if ok := g.CheckAllHome(g.board.WhiteHome(), entity.White); !ok {
+		if ok := g.checkAllHome(g.board.WhiteHome(), entity.White); !ok {
 			return nil, fmt.Errorf("[%w] make all of your pieces at home", ErrInvalidRequest)
 		}
 	} else {
-		if ok := g.CheckAllHome(g.board.BlackHome(), entity.Black); !ok {
+		if ok := g.checkAllHome(g.board.BlackHome(), entity.Black); !ok {
 			return nil, fmt.Errorf("[%w] make all of your pieces at home", ErrInvalidRequest)
 		}
 	}
@@ -46,18 +45,4 @@ func (g *gameController) Out(from int) (*GameStatus, error) {
 		Board: g.board.Board(),
 		Dices: g.moves,
 	}, nil
-}
-
-// -------------- helper -------------------------
-func (g *gameController) CheckAllHome(home []int, color entity.Color) bool {
-	board := g.board.Board()
-	for i := range board {
-		if slices.Contains(home, i) {
-			continue
-		}
-		if len(board[i]) > 0 && board[i][0].Color() == color {
-			return false
-		}
-	}
-	return true
 }

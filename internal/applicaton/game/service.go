@@ -2,6 +2,7 @@ package game
 
 import (
 	"log"
+	"slices"
 	"tahkteh/internal/applicaton/agent"
 	"tahkteh/internal/entity"
 	"tahkteh/internal/entity/board"
@@ -79,4 +80,17 @@ func (g *gameController) rollDices() {
 	if num1 == num2 {
 		g.moves = append(g.moves, num1, num2)
 	}
+}
+
+func (g *gameController) checkAllHome(home []int, color entity.Color) bool {
+	board := g.board.Board()
+	for i := range board {
+		if slices.Contains(home, i) {
+			continue
+		}
+		if len(board[i]) > 0 && board[i][0].Color() == color {
+			return false
+		}
+	}
+	return true
 }
