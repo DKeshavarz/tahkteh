@@ -40,6 +40,16 @@ func Start(gc app.GameController) error {
 	terminal.On("incw", handler.increaseWidth)
 	terminal.On("decw", handler.decreaseWidth)
 
+
+	subChan := gc.Subscribe()
+	go func ()  {
+		for status := range subChan {
+			msg := handler.show(status)
+			formatedMsg := fmt.Sprintf("\n%s\n", msg)
+			terminal.Show(formatedMsg)
+		}
+	}()
+	
 	return terminal.Start()
 }
 
