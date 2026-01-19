@@ -10,6 +10,7 @@ type GameController interface {
 	Move(from, to int) (*GameStatus, error)
 	Out(from int) (*GameStatus, error)
 	In(to int) (*GameStatus, error)
+	Subscribe() <-chan *GameStatus
 }
 
 var (
