@@ -13,6 +13,7 @@ type Context interface {
 type Shell interface {
 	Start() error
 	On(command string, fn HandlerFunc)
+	Show(msg string)
 }
 
 var (

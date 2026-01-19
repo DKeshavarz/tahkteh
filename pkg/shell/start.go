@@ -1,5 +1,7 @@
 package shell
 
+import "fmt"
+
 func (s *shell) Start() error {
 	for {
 		s.prompt()
@@ -16,4 +18,8 @@ func (s *shell) On(command string, fn HandlerFunc) {
 		return
 	}
 	s.commands[command] = fn
+}
+
+func (s *shell) Show(msg string) {
+	fmt.Println(msg)
 }
