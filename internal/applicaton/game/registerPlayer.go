@@ -4,11 +4,7 @@ import (
 	"tahkteh/internal/entity"
 )
 
-type GameStatus struct {
-	Turn  int
-	Dices []int
-	Board [][]*entity.Piece
-}
+
 
 func (g *gameController) RegisterPlayer(player1, player2 string) (response *GameStatus, err error) {
 	if g.players[0], err = entity.NewPlayer(player1, entity.White); err != nil {

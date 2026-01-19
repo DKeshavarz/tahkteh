@@ -19,6 +19,12 @@ type gameController struct {
 	subscribers []chan <-*GameStatus
 }
 
+type GameStatus struct {
+	Turn  int
+	Dices []int
+	Board [][]*entity.Piece
+}
+
 func New(ai agent.Agent) GameController {
 	dice, err := entity.NewDice(1, 6)
 	if err != nil {
@@ -68,8 +74,12 @@ func defaultBoard() *board.Board {
 }
 
 func (g *gameController) swithTurn() {
-	g.turn = g.turn%2 + 1
-	g.rollDices()
+	if !g.usingAgent {
+		g.turn = g.turn%2 + 1
+		g.rollDices()
+	} else {
+
+	}
 }
 
 func (g *gameController) rollDices() {
