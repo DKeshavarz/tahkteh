@@ -22,4 +22,5 @@ func (s *shell) On(command string, fn HandlerFunc) {
 
 func (s *shell) Show(msg string) {
 	fmt.Println(msg)
+	s.prompt()
 }
