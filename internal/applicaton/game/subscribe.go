@@ -1,5 +1,13 @@
 package game
 
 func (g *gameController) Subscribe() <-chan *GameStatus {
-	return nil
+	ch := make(chan *GameStatus)
+	g.subscribers = append(g.subscribers, ch)
+	return ch
+}
+
+func (g *gameController) publish(gameStatus *GameStatus) {
+	for _, sub := range g.subscribers {
+		sub <- gameStatus
+	}
 }

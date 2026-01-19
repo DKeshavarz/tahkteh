@@ -2,6 +2,7 @@ package game
 
 import (
 	"log"
+	"tahkteh/internal/applicaton/agent"
 	"tahkteh/internal/entity"
 	"testing"
 )
@@ -9,6 +10,7 @@ import (
 var (
 	testWhitePiece, testBlackPiece *entity.Piece
 	testDice                       *entity.Dice
+	aiAgent                        agent.Agent
 )
 
 func TestMain(m *testing.M) {
@@ -28,6 +30,8 @@ func TestMain(m *testing.M) {
 		log.Fatalf("expected err be nil but get [%s]", err)
 	}
 
+
+	aiAgent = agent.New()
 	m.Run()
 }
 func equalSlice(a, b []int) bool {

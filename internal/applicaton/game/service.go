@@ -16,6 +16,7 @@ type gameController struct {
 	moves      []int
 	ai         agent.Agent
 	usingAgent bool
+	subscribers []chan <-*GameStatus
 }
 
 func New(ai agent.Agent) GameController {
