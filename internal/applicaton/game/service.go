@@ -108,3 +108,11 @@ func (g *gameController)currentColor() entity.Color{
 	}
 	return entity.White
 }
+
+func (g *gameController) status() *GameStatus {
+	return &GameStatus{
+		Turn:  g.turn,
+		Dices: g.moves,
+		Board: g.board.Board(),
+	}
+}

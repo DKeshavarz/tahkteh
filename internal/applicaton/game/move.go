@@ -2,7 +2,6 @@ package game
 
 import (
 	"fmt"
-	"tahkteh/internal/entity"
 )
 
 func (g *gameController) Move(from, to int) (*GameStatus, error) {
@@ -14,10 +13,7 @@ func (g *gameController) Move(from, to int) (*GameStatus, error) {
 		return nil, fmt.Errorf("[%w] you must move on opposite way", ErrInvalidRequest)
 	}
 
-	color := entity.White
-	if g.turn == 2 {
-		color = entity.Black
-	}
+	color := g.currentColor()
 
 	if exist := g.board.HaveOut(color); exist {
 		return nil, fmt.Errorf("[%w] first put you piece in", ErrInvalidRequest)
@@ -41,11 +37,7 @@ func (g *gameController) Move(from, to int) (*GameStatus, error) {
 	if len(g.moves) == 0 {
 		g.swithTurn()
 	}
-	return &GameStatus{
-		Turn:  g.turn,
-		Board: g.board.Board(),
-		Dices: g.moves,
-	}, nil
+	return g.status(), nil
 }
 
 func find(arr []int, targer int) int {
