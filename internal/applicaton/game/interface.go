@@ -7,10 +7,12 @@ import (
 type GameController interface {
 	RegisterPlayer(player1, player2 string) (*GameStatus, error)
 	RegisterWithAI(playerName string) (*GameStatus, error)
+	Subscribe() <-chan *GameStatus
+
+	// Moves
 	Move(from, to int) (*GameStatus, error)
 	Out(from int) (*GameStatus, error)
 	In(to int) (*GameStatus, error)
-	Subscribe() <-chan *GameStatus
 }
 
 var (

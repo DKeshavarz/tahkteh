@@ -9,14 +9,14 @@ import (
 )
 
 type gameController struct {
-	turn       int
-	players    [2]*entity.Player
-	board      *board.Board
-	dice       *entity.Dice
-	moves      []int
-	ai         agent.Agent
-	usingAgent bool
-	subscribers []chan <-*GameStatus
+	turn        int
+	players     [2]*entity.Player
+	board       *board.Board
+	dice        *entity.Dice
+	moves       []int
+	ai          agent.Agent
+	usingAgent  bool
+	subscribers []chan<- *GameStatus
 }
 
 type GameStatus struct {
@@ -74,12 +74,8 @@ func defaultBoard() *board.Board {
 }
 
 func (g *gameController) swithTurn() {
-	if !g.usingAgent {
-		g.turn = g.turn%2 + 1
-		g.rollDices()
-	} else {
-
-	}
+	g.turn = g.turn%2 + 1
+	g.rollDices()
 }
 
 func (g *gameController) rollDices() {
@@ -104,4 +100,11 @@ func (g *gameController) checkAllHome(home []int, color entity.Color) bool {
 		}
 	}
 	return true
+}
+
+func (g *gameController)currentColor() entity.Color{
+	if g.turn == 2 {
+		return entity.Black
+	}
+	return entity.White
 }
