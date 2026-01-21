@@ -2,13 +2,10 @@ package game
 
 import (
 	"fmt"
+	"tahkteh/pkg/helper"
 )
 
 func (g *gameController) Move(from, to int) (*GameStatus, error) {
-	if from == to {
-		return nil, fmt.Errorf("[%w] source and destnation must differ", ErrInvalidRequest)
-	}
-	//TODO: make this with enem
 	if (g.turn == 1 && from < to) || (g.turn == 2 && from > to) {
 		return nil, fmt.Errorf("[%w] you must move on opposite way", ErrInvalidRequest)
 	}
@@ -19,16 +16,13 @@ func (g *gameController) Move(from, to int) (*GameStatus, error) {
 		return nil, fmt.Errorf("[%w] first put you piece in", ErrInvalidRequest)
 	}
 
-	distance := from - to
-	if distance < 0 {
-		distance = -distance
-	}
+	distance := helper.Abs(from - to)
+	
 	index := find(g.moves, distance)
 	if index == -1 {
 		return nil, fmt.Errorf("[%w] you must move according to dice", ErrInvalidRequest)
 	}
 
-	//TODO: unwrap error
 	if err := g.board.Move(from, to, color); err != nil {
 		return nil, err
 	}

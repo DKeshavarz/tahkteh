@@ -60,40 +60,40 @@ func TestIsEqualBoards(t *testing.T) {
 		{
 			tag: "Different board size",
 			a: [][]*entity.Piece{
-				{},{},
+				{}, {},
 			},
 			b: [][]*entity.Piece{
-				{},{},{},
+				{}, {}, {},
 			},
 			expeted: false,
 		},
 		{
 			tag: "Different board stacks",
 			a: [][]*entity.Piece{
-				{},{},{whitePiece1},
+				{}, {}, {whitePiece1},
 			},
 			b: [][]*entity.Piece{
-				{},{},{whitePiece1, whitePiece1},
+				{}, {}, {whitePiece1, whitePiece1},
 			},
 			expeted: false,
 		},
 		{
 			tag: "Different on color",
 			a: [][]*entity.Piece{
-				{},{},{whitePiece1, blackPiece1},
+				{}, {}, {whitePiece1, blackPiece1},
 			},
 			b: [][]*entity.Piece{
-				{},{},{whitePiece1, whitePiece1},
+				{}, {}, {whitePiece1, whitePiece1},
 			},
 			expeted: false,
 		},
 		{
 			tag: "Eqaul",
 			a: [][]*entity.Piece{
-				{},{},{whitePiece1, blackPiece1},
+				{}, {}, {whitePiece1, blackPiece1},
 			},
 			b: [][]*entity.Piece{
-				{},{},{whitePiece2, blackPiece2},
+				{}, {}, {whitePiece2, blackPiece2},
 			},
 			expeted: true,
 		},
@@ -104,6 +104,34 @@ func TestIsEqualBoards(t *testing.T) {
 			got := IsEqualBoards(tc.a, tc.b)
 			if got != tc.expeted {
 				t.Fatal("expected ", tc.expeted, " but got ", got)
+			}
+		})
+	}
+}
+
+func TestAbs(t *testing.T) {
+	test := []struct {
+		tag      string
+		input    int
+		expected int
+	}{
+		{
+			tag: "Positive number",
+			input: 12,
+			expected: 12,
+		},
+		{
+			tag: "Negetive number",
+			input: -7,
+			expected: 7,
+		},
+	}
+
+	for _, tc := range test {
+		t.Run(tc.tag, func(t *testing.T) {
+			got := Abs(tc.input)
+			if got != tc.expected {
+				t.Fatal("expected ", tc.expected, " but got ", got)
 			}
 		})
 	}
