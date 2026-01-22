@@ -116,3 +116,7 @@ func (g *gameController) status() *GameStatus {
 		Board: g.board.Board(),
 	}
 }
+
+func (g *gameController)HaveMove(number int) bool { 
+	return slices.Contains(g.moves, number)
+}

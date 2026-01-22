@@ -10,6 +10,7 @@ type GameController interface {
 	RegisterWithAI(playerName string) (*GameStatus, error)
 	Subscribe() <-chan *GameStatus
 	CurrentColor() entity.Color
+	HaveMove(int) bool
 
 	// Moves
 	Move(from, to int) (*GameStatus, error)
