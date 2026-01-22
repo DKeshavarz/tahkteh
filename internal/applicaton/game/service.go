@@ -102,7 +102,7 @@ func (g *gameController) checkAllHome(home []int, color entity.Color) bool {
 	return true
 }
 
-func (g *gameController)currentColor() entity.Color{
+func (g *gameController)CurrentColor() entity.Color{
 	if g.turn == 2 {
 		return entity.Black
 	}

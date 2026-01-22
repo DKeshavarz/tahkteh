@@ -2,12 +2,14 @@ package game
 
 import (
 	"errors"
+	"tahkteh/internal/entity"
 )
 
 type GameController interface {
 	RegisterPlayer(player1, player2 string) (*GameStatus, error)
 	RegisterWithAI(playerName string) (*GameStatus, error)
 	Subscribe() <-chan *GameStatus
+	CurrentColor() entity.Color
 
 	// Moves
 	Move(from, to int) (*GameStatus, error)

@@ -10,7 +10,7 @@ func (g *gameController) Move(from, to int) (*GameStatus, error) {
 		return nil, fmt.Errorf("[%w] you must move on opposite way", ErrInvalidRequest)
 	}
 
-	color := g.currentColor()
+	color := g.CurrentColor()
 
 	if exist := g.board.HaveOut(color); exist {
 		return nil, fmt.Errorf("[%w] first put you piece in", ErrInvalidRequest)
