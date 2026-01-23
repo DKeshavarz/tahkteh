@@ -59,3 +59,10 @@ func NotFound(msg string) error {
 		errMsg:  errors.New(msg),
 	}
 }
+
+func New(main, detail error) error {
+	return &stdErr{
+		errType: main,
+		errMsg: detail,
+	}
+}
