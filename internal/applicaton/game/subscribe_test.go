@@ -21,9 +21,8 @@ func TestPubSub_OneUser(t *testing.T) {
 	}
 
 	go func() {
-		gc := service.(*gameController)
 		for i := range messages {
-			gc.publish(messages[i])
+			service.Publish(messages[i])
 		}
 	}()
 
@@ -61,9 +60,8 @@ func TestPubSub_ManyUser(t *testing.T) {
 	}
 
 	go func() {
-		gc := service.(*gameController)
 		for i := range messages {
-			gc.publish(messages[i])
+			service.Publish(messages[i])
 		}
 	}()
 

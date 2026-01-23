@@ -6,7 +6,7 @@ func (g *gameController) Subscribe() <-chan *GameStatus {
 	return ch
 }
 
-func (g *gameController) publish(gameStatus *GameStatus) {
+func (g *gameController) Publish(gameStatus *GameStatus) {
 	for _, sub := range g.subscribers {
 		sub <- gameStatus
 	}
