@@ -25,10 +25,16 @@ func TestInvalidReq(t *testing.T) {
 			msg: "you are stupid",
 		},
 		{
-			tag: "Invalid request",
+			tag: "Internall error",
 			fn:  Internal,
 			mainType: ErrInternal,
 			msg: "oh my god help",
+		},
+		{
+			tag: "Not found",
+			fn:  NotFound,
+			mainType: ErrNotFound,
+			msg: "where are little bear?",
 		},
 	}
 

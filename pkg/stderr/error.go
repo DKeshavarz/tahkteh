@@ -29,6 +29,7 @@ var (
 	ErrInvalidRequest  = errors.New("invalid request")
 	ErrInvalidArgument = errors.New("invalid arguments")
 	ErrInternal        = errors.New("internal error")
+	ErrNotFound        = errors.New("not found")
 )
 
 func InvalidReq(msg string) error {
@@ -48,6 +49,13 @@ func InvalidArg(msg string) error {
 func Internal(msg string) error {
 	return &stdErr{
 		errType: ErrInternal,
+		errMsg:  errors.New(msg),
+	}
+}
+
+func NotFound(msg string) error {
+	return &stdErr{
+		errType: ErrNotFound,
 		errMsg:  errors.New(msg),
 	}
 }
