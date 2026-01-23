@@ -2,6 +2,7 @@ package game
 
 import (
 	"tahkteh/internal/entity"
+	"tahkteh/pkg/stderr"
 )
 
 
@@ -30,7 +31,7 @@ func (g *gameController) RegisterWithAI(playerName string) (response *GameStatus
 	}
 
 	if g.ai == nil {
-		return nil, ErrInternal
+		return nil, stderr.Internal("You didn't get AI value")
 	}
 	g.rollDices()
 	g.usingAgent = true

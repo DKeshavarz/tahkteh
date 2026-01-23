@@ -43,13 +43,13 @@ func TestMove(t *testing.T) {
 			tag:     "Move uposite direction",
 			from:    8,
 			to:      9,
-			wantErr: ErrInvalidRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag:     "Source is equal to destination",
 			from:    8,
 			to:      8,
-			wantErr: ErrInvalidRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag:     "Invalid color moving",
@@ -61,7 +61,7 @@ func TestMove(t *testing.T) {
 			tag:     "Moving without dice",
 			from:    8,
 			to:      6,
-			wantErr: ErrInvalidRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag:  "valid move without turn change",
@@ -134,7 +134,7 @@ func TestMove_MoveWhenHaveOut(t *testing.T) {
 	servie = gameController
 
 	_, err = servie.Move(5, 4)
-	if !errors.Is(err, ErrInvalidRequest) {
-		t.Fatalf("expected error be [%s] but get [%s]", ErrInvalidRequest, err)
+	if !errors.Is(err, stderr.ErrInvalidRequest) {
+		t.Fatalf("expected error be [%s] but get [%s]", stderr.ErrInvalidRequest, err)
 	}
 }

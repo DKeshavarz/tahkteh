@@ -4,16 +4,17 @@ import (
 	"fmt"
 	"slices"
 	"tahkteh/internal/entity"
+	"tahkteh/pkg/stderr"
 )
 
 func (g *gameController) In(to int) (*GameStatus, error) {
 	if g.turn == 2 {
 		if !slices.Contains(g.board.WhiteHome(), to) {
-			return nil, fmt.Errorf("[%w] you must go sit opponent home", ErrInvalidRequest)
+			return nil, fmt.Errorf("[%w] you must go sit opponent home", stderr.ErrInvalidRequest)
 		}
 	} else {
 		if !slices.Contains(g.board.BlackHome(), to) {
-			return nil, fmt.Errorf("[%w] you must go sit on opponent home", ErrInvalidRequest)
+			return nil, fmt.Errorf("[%w] you must go sit on opponent home", stderr.ErrInvalidRequest)
 		}
 	}
 
@@ -26,7 +27,7 @@ func (g *gameController) In(to int) (*GameStatus, error) {
 
 	index := find(g.moves, house)
 	if index == -1 {
-		return nil, fmt.Errorf("[%w] you must move according to dice", ErrInvalidRequest)
+		return nil, fmt.Errorf("[%w] you must move according to dice", stderr.ErrInvalidRequest)
 	}
 
 	color := entity.Black

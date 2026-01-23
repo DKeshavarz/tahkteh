@@ -3,6 +3,7 @@ package game
 import (
 	"fmt"
 	"tahkteh/internal/entity"
+	"tahkteh/pkg/stderr"
 )
 
 func (g *gameController) Out(from int) (*GameStatus, error) {
@@ -13,11 +14,11 @@ func (g *gameController) Out(from int) (*GameStatus, error) {
 
 	if g.turn == 1 {
 		if ok := g.checkAllHome(g.board.WhiteHome(), entity.White); !ok {
-			return nil, fmt.Errorf("[%w] make all of your pieces at home", ErrInvalidRequest)
+			return nil, fmt.Errorf("[%w] make all of your pieces at home", stderr.ErrInvalidRequest)
 		}
 	} else {
 		if ok := g.checkAllHome(g.board.BlackHome(), entity.Black); !ok {
-			return nil, fmt.Errorf("[%w] make all of your pieces at home", ErrInvalidRequest)
+			return nil, fmt.Errorf("[%w] make all of your pieces at home", stderr.ErrInvalidRequest)
 		}
 	}
 
@@ -29,7 +30,7 @@ func (g *gameController) Out(from int) (*GameStatus, error) {
 	}
 	index := find(g.moves, house)
 	if index == -1 {
-		return nil, fmt.Errorf("[%w] you must move according to dice", ErrInvalidRequest)
+		return nil, fmt.Errorf("[%w] you must move according to dice", stderr.ErrInvalidRequest)
 	}
 
 	if err := g.board.Out(from, color); err != nil {
@@ -58,7 +59,7 @@ func (g *gameController) Out(from int) (*GameStatus, error) {
 // 	house := g.outHouse(from)
 // 	moveIdx := find(g.moves, house)
 // 	if moveIdx == -1 {
-// 		return nil, fmt.Errorf("[%w] you must move according to dice", ErrInvalidRequest)
+// 		return nil, fmt.Errorf("[%w] you must move according to dice", stderr.ErrInvalidRequest)
 // 	}
 
 // 	if err := g.board.Out(from, color); err != nil {
@@ -92,11 +93,11 @@ func (g *gameController) Out(from int) (*GameStatus, error) {
 // 	case entity.Black:
 // 		home = g.board.BlackHome()
 // 	default:
-// 		return fmt.Errorf("[%w] invalid color", ErrInvalidRequest)
+// 		return fmt.Errorf("[%w] invalid color", stderr.ErrInvalidRequest)
 // 	}
 
 // 	if ok := g.checkAllHome(home, color); !ok {
-// 		return fmt.Errorf("[%w] make all of your pieces at home", ErrInvalidRequest)
+// 		return fmt.Errorf("[%w] make all of your pieces at home", stderr.ErrInvalidRequest)
 // 	}
 // 	return nil
 // }

@@ -1,7 +1,6 @@
 package game
 
 import (
-	"errors"
 	"tahkteh/internal/entity"
 )
 
@@ -17,8 +16,3 @@ type GameController interface {
 	Out(from int) (*GameStatus, error)
 	In(to int) (*GameStatus, error)
 }
-
-var (
-	ErrInvalidRequest = errors.New("invalid request")
-	ErrInternal       = errors.New("interanll error")
-)

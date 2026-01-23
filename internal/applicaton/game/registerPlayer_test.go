@@ -99,7 +99,7 @@ func TestRegisterWithAI(t *testing.T) {
 			tag:     "No agent provided",
 			player:  "ali",
 			agent:   nil,
-			wantErr: ErrInternal,
+			wantErr: stderr.ErrInternal,
 		},
 		{
 			tag:    "Valid request",

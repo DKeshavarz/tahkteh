@@ -31,7 +31,7 @@ func TestIn(t *testing.T) {
 				moves: []int{1, 2},
 			},
 			to:      2,
-			wantErr: ErrInvalidRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag: "In whitout dice for black",
@@ -42,7 +42,7 @@ func TestIn(t *testing.T) {
 				moves: []int{1, 2},
 			},
 			to:      7,
-			wantErr: ErrInvalidRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag: "In Outside home",
@@ -53,7 +53,7 @@ func TestIn(t *testing.T) {
 				moves: []int{1, 4},
 			},
 			to:      6,
-			wantErr: ErrInvalidRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag: "Valid move without turn change",

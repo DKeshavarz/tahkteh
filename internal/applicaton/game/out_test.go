@@ -70,7 +70,7 @@ func TestOut(t *testing.T) {
 				moves: []int{2},
 			},
 			from:    1,
-			wantErr: ErrInvalidRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag: "Out color white when pieces aren't home",
@@ -81,7 +81,7 @@ func TestOut(t *testing.T) {
 				moves: []int{2},
 			},
 			from:    18,
-			wantErr: ErrInvalidRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag: "Move Black without dice",
@@ -92,7 +92,7 @@ func TestOut(t *testing.T) {
 				moves: []int{1},
 			},
 			from:    18,
-			wantErr: ErrInvalidRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag: "Move white without dice",
@@ -103,7 +103,7 @@ func TestOut(t *testing.T) {
 				moves: []int{4},
 			},
 			from:    2,
-			wantErr: ErrInvalidRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag: "Valid white move without turn change",
@@ -171,7 +171,7 @@ func TestOut(t *testing.T) {
 				moves: []int{1},
 			},
 			from:    0,
-			wantErr: ErrInvalidRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 	}
 
