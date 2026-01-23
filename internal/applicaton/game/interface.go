@@ -19,7 +19,7 @@ type GameController interface {
 
 	// New moves
 	Put(place int, piece *entity.Piece) error
-	Pick(place int) error
+	Pick(place int) (*entity.Piece, error)
 
 	
 	// Moves
