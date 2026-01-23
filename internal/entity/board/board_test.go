@@ -70,3 +70,88 @@ func TestNewBoard(t *testing.T) {
 		})
 	}
 }
+
+func TestEqual(t *testing.T) {
+	tests := []struct {
+		tag      string
+		a, b     *Board
+		expected bool
+	}{
+		{
+			tag: "differnt size",
+			a: New(
+				WithSize(5),
+			),
+			b: New(
+				WithSize(2),
+			),
+			expected: false,
+		},
+		{
+			tag: "differnt on places",
+			a: &Board{
+				size: 3,
+				places: [][]*entity.Piece{
+					{},{blackPiece},{},
+				},
+			},
+			b: &Board{
+				size: 3,
+				places: [][]*entity.Piece{
+					{},{whitePiece},{},
+				},
+			},
+			expected: false,
+		},
+		{
+			tag: "Equal boards",
+			a: &Board{
+				size: 3,
+				places: [][]*entity.Piece{
+					{},{whitePiece},{},
+				},
+				whiteHome: []int{1},
+				blackHome: []int{0},
+			},
+			b: &Board{
+				size: 3,
+				places: [][]*entity.Piece{
+					{},{whitePiece},{},
+				},
+				whiteHome: []int{1},
+				blackHome: []int{0},
+			},
+			expected: true,
+		},
+		{
+			tag: "differnt on ",
+			a: &Board{
+				size: 3,
+				places: [][]*entity.Piece{
+					{},{whitePiece},{},
+				},
+				whiteHome: []int{1},
+				blackHome: []int{2},
+			},
+			b: &Board{
+				size: 3,
+				places: [][]*entity.Piece{
+					{},{whitePiece},{},
+				},
+				whiteHome: []int{1},
+				blackHome: []int{0},
+			},
+			expected: false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.tag, func(t *testing.T) {
+			got := tc.a.Equal(tc.b)
+
+			if tc.expected != got {
+				t.Fatal("expected", tc.expected, ",got", got)
+			}
+		})
+	}
+}

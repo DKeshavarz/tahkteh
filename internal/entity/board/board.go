@@ -3,7 +3,9 @@ package board
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"tahkteh/internal/entity"
+	"tahkteh/pkg/helper"
 	"tahkteh/pkg/stderr"
 )
 
@@ -20,6 +22,7 @@ type Board struct {
 var (
 	ErrEmptyHouse = errors.New("this house is empty")
 )
+
 func NewBoard(size int, whitehome, blackHome []int) (*Board, error) {
 	if size <= 0 {
 		return nil, fmt.Errorf("[%w], borad size must be positive", stderr.ErrInvalidArgument)
@@ -47,6 +50,21 @@ func NewBoard(size int, whitehome, blackHome []int) (*Board, error) {
 		blackHome: blackHome,
 		whiteHome: whitehome,
 	}, nil
+}
+
+func (b *Board) Equal(a *Board) bool {
+	if b.size != a.size {
+		return false
+	}
+
+	if !helper.IsEqualBoards(a.places, b.places) {
+		return false
+	}
+
+	if !slices.Equal(a.blackHome, b.blackHome) || !slices.Equal(a.whiteHome, b.whiteHome) {
+		return false
+	}
+	return true
 }
 
 // ------------- helpers --------------
