@@ -39,7 +39,7 @@ func (b *Board) Pick(house int) (*entity.Piece, error) {
 
 	size := len(b.places[house])
 	if size == 0 {
-		return nil, stderr.InvalidReq("this house is empty")
+		return nil, stderr.New(stderr.ErrInvalidRequest, ErrEmptyHouse)
 	}
 
 	top := b.places[house][size-1]

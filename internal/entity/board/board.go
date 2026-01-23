@@ -1,6 +1,7 @@
 package board
 
 import (
+	"errors"
 	"fmt"
 	"tahkteh/internal/entity"
 	"tahkteh/pkg/stderr"
@@ -16,7 +17,9 @@ type Board struct {
 	blackOuts []*entity.Piece
 }
 
-// Use builder disghn patter
+var (
+	ErrEmptyHouse = errors.New("this house is empty")
+)
 func NewBoard(size int, whitehome, blackHome []int) (*Board, error) {
 	if size <= 0 {
 		return nil, fmt.Errorf("[%w], borad size must be positive", stderr.ErrInvalidArgument)
