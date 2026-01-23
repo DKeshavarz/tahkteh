@@ -18,8 +18,8 @@ type GameController interface {
 	Publish(gameStatus *GameStatus)
 
 	// New moves
-	Put(place int, piece entity.Piece) error
-	// Pick(place int)
+	Put(place int, piece *entity.Piece) error
+	Pick(place int) error
 
 	
 	// Moves

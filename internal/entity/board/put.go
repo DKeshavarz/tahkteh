@@ -31,3 +31,18 @@ func (b *Board) Put(house int, p *entity.Piece) error {
 	b.places[house] = append(b.places[house], p)
 	return nil
 }
+
+func (b *Board) Pick(house int) (*entity.Piece, error) {
+	if !b.validPlace(house) {
+		return nil, stderr.InvalidArg("this house dosn't exist")
+	}
+
+	size := len(b.places[house])
+	if size == 0 {
+		return nil, stderr.InvalidReq("this house is empty")
+	}
+
+	top := b.places[house][size-1]
+	b.places[house] = b.places[house][:size-1]
+	return top, nil
+}

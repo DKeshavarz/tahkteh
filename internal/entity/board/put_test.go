@@ -90,3 +90,77 @@ func TestPut_diferentColorsHit(t *testing.T) {
 		t.Fatal("expected white piece in place but not!")
 	}
 }
+
+func TestPick(t *testing.T) {
+	tests := []struct {
+		tag     string
+		board   Board
+		house   int
+		wantErr error
+		picece  *entity.Piece
+		wantBoard Board
+	}{
+		{
+			tag: "Invalid house",
+			board: Board{
+				size: 2,
+				places: [][]*entity.Piece{
+					{}, {},
+				},
+			},
+			house: 2,
+			wantErr: stderr.ErrInvalidArgument,
+		},
+		{
+			tag: "Empty house",
+			board: Board{
+				size: 2,
+				places: [][]*entity.Piece{
+					{}, {},
+				},
+			},
+			house: 1,
+			wantErr: stderr.ErrInvalidRequest,
+		},
+		{
+			tag: "valid pick",
+			board: Board{
+				size: 2,
+				places: [][]*entity.Piece{
+					{whitePiece}, {},
+				},
+			},
+			house: 0,
+			picece: whitePiece,
+			wantBoard: Board{
+				size: 2,
+				places: [][]*entity.Piece{
+					{}, {},
+				},
+			},
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.tag, func(t *testing.T) {
+			picece, err := tc.board.Pick(tc.house)
+			if tc.wantErr != nil {
+				if !errors.Is(err, tc.wantErr) {
+					t.Fatalf("expected [%s], but got [%s]", tc.wantErr, err)
+				}
+			} else {
+				if err != nil {
+					t.Fatalf("expected nil, but got [%s]", err)
+				}
+				
+				if picece == nil || *(tc.picece) != *(picece) {
+					t.Fatalf("expected [%v], but got [%v]", tc.picece, picece)
+				}
+
+				if !isEqualBoard(&tc.board, &tc.wantBoard) {
+					t.Fatalf("expected [%v], but got [%v]", tc.wantBoard, tc.board)
+				}
+			}
+		})
+	}
+}

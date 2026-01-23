@@ -97,3 +97,8 @@ func TestIn(t *testing.T) {
 		})
 	}
 }
+
+func TestRemeber(t *testing.T) {
+	// what happend when you can't put ?
+	t.Fatal("rember me")
+}
