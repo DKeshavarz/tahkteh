@@ -10,8 +10,9 @@ import (
 
 type gameController struct {
 	turn        int
-	players     [2]*entity.Player
+	players     []*entity.Player
 	board       *board.Board
+	outs        []*entity.Piece
 	dice        *entity.Dice
 	moves       []int
 	ai          agent.Agent
@@ -33,7 +34,7 @@ func New(ai agent.Agent, board *board.Board) GameController {
 	if board == nil {
 		board = defaultBoard()
 	}
-	
+
 	return &gameController{
 		turn:  1,
 		dice:  dice,
@@ -106,7 +107,7 @@ func (g *gameController) checkAllHome(home []int, color entity.Color) bool {
 	return true
 }
 
-func (g *gameController)CurrentColor() entity.Color{
+func (g *gameController) CurrentColor() entity.Color {
 	if g.turn == 2 {
 		return entity.Black
 	}
@@ -121,6 +122,26 @@ func (g *gameController) status() *GameStatus {
 	}
 }
 
-func (g *gameController)HaveMove(number int) bool { 
+func (g *gameController) HaveMove(number int) bool {
 	return slices.Contains(g.moves, number)
+}
+
+// Just check imporant stuff
+func (g *gameController) equal(game *gameController) bool {
+	if g.turn != game.turn {
+		return false
+	}
+
+	if !slices.Equal(g.players, game.players) {
+		return false
+	}
+
+	if !g.board.Equal(game.board) {
+		return false
+	}
+
+	if !slices.Equal(g.outs, game.outs) {
+		return false
+	}
+	return true
 }

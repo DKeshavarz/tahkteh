@@ -2,6 +2,7 @@ package game
 
 import (
 	"tahkteh/internal/entity"
+	"tahkteh/internal/entity/board"
 	"testing"
 )
 
@@ -59,6 +60,79 @@ func TestHaveMove(t *testing.T) {
 			exist := tc.service.HaveMove(tc.number)
 			if exist != tc.expected {
 				t.Fatal("expected ", tc.expected, "but get ", exist)
+			}
+		})
+	}
+}
+
+func TestEqual(t *testing.T) {
+	p1, _ := entity.NewPlayer("player 1", entity.White)
+	p2, _ := entity.NewPlayer("player 2", entity.Black)
+	tests := []struct{
+		tag string
+		a, b *gameController
+		expected bool
+	}{
+		{
+			tag: "differnt on turn",
+			a: &gameController{
+				turn: 1,
+			},
+			b: &gameController{
+				turn: 2,
+			},
+			expected: false,
+		},
+		{
+			tag: "differnt on player",
+			a: &gameController{
+				turn: 2,
+				players: []*entity.Player{p1},
+			},
+			b: &gameController{
+				turn: 2,
+				players: []*entity.Player{p2},
+			},
+			expected: false,
+		},
+		{
+			tag: "differnt on boards",
+			a: &gameController{
+				turn: 2,
+				players: []*entity.Player{p1, p2},
+				board: board.New(board.WithSize(5)),
+			},
+			b: &gameController{
+				turn: 2,
+				players: []*entity.Player{p1, p2},
+				board: board.New(board.WithSize(2)),
+			},
+			expected: false,
+		},
+		{
+			tag: "differnt on outs",
+			a: &gameController{
+				turn: 2,
+				players: []*entity.Player{p1, p2},
+				board: board.New(board.WithSize(2)),
+				outs: []*entity.Piece{testWhitePiece},
+			},
+			b: &gameController{
+				turn: 2,
+				players: []*entity.Player{p1, p2},
+				board: board.New(board.WithSize(2)),
+				outs: nil,
+			},
+			expected: false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.tag, func(t *testing.T) {
+			got := tc.a.equal(tc.b)
+
+			if tc.expected != got {
+				t.Fatal("expected", tc.expected, ",got", got)
 			}
 		})
 	}
