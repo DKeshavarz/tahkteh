@@ -3,6 +3,7 @@ package board
 import (
 	"errors"
 	"tahkteh/internal/entity"
+	"tahkteh/pkg/stderr"
 	"testing"
 )
 
@@ -23,7 +24,7 @@ func TestIn(t *testing.T) {
 			},
 			to:      100,
 			color:   entity.Black,
-			wantErr: entity.ErrInvlidArgument,
+			wantErr: stderr.ErrInvalidArgument,
 		},
 		{
 			tag: "Invalid color as argument",
@@ -33,7 +34,7 @@ func TestIn(t *testing.T) {
 			},
 			to:      1,
 			color:   "bad color",
-			wantErr: entity.ErrInvlidArgument,
+			wantErr: stderr.ErrInvalidArgument,
 		},
 		{
 			tag: "Empty out's for color",
@@ -43,7 +44,7 @@ func TestIn(t *testing.T) {
 			},
 			to:      1,
 			color:   entity.White,
-			wantErr: entity.ErrInvliadRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag: "In color white without hitting",
@@ -82,7 +83,7 @@ func TestIn(t *testing.T) {
 			err := tc.board.In(tc.to, tc.color)
 			if tc.wantErr != nil {
 				if !errors.Is(err, tc.wantErr) {
-					t.Fatalf("expected error be [%s] but get [%s]", entity.ErrInvliadRequest, err)
+					t.Fatalf("expected error be [%s] but get [%s]", stderr.ErrInvalidRequest, err)
 				}
 			} else {
 				if err != nil {

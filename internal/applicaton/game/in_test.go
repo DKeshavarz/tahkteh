@@ -4,6 +4,7 @@ import (
 	"errors"
 	"tahkteh/internal/entity"
 	"tahkteh/internal/entity/board"
+	"tahkteh/pkg/stderr"
 	"testing"
 )
 
@@ -100,7 +101,7 @@ func TestIn(t *testing.T) {
 				moves: []int{2},
 			},
 			to:      8,
-			wantErr: entity.ErrInvliadRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 	}
 

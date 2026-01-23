@@ -4,6 +4,7 @@ import (
 	"errors"
 	"tahkteh/internal/entity"
 	"tahkteh/internal/entity/board"
+	"tahkteh/pkg/stderr"
 	"testing"
 )
 
@@ -47,7 +48,7 @@ func TestOut(t *testing.T) {
 				moves: []int{1},
 			},
 			from:    0,
-			wantErr: entity.ErrInvliadRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag: "Out opponent color",
@@ -58,7 +59,7 @@ func TestOut(t *testing.T) {
 				moves: []int{2},
 			},
 			from:    1,
-			wantErr: entity.ErrInvliadRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag: "Out color black when pieces aren't home",

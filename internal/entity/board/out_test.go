@@ -3,6 +3,7 @@ package board
 import (
 	"errors"
 	"tahkteh/internal/entity"
+	"tahkteh/pkg/stderr"
 	"testing"
 )
 
@@ -33,31 +34,31 @@ func TestOut(t *testing.T) {
 			tag:     "Invalid house",
 			from:    21,
 			color:   entity.White,
-			wantErr: entity.ErrInvlidArgument,
+			wantErr: stderr.ErrInvalidArgument,
 		},
 		{
 			tag:     "Invalid house (board size)",
 			from:    3,
 			color:   entity.White,
-			wantErr: entity.ErrInvlidArgument,
+			wantErr: stderr.ErrInvalidArgument,
 		},
 		{
 			tag:     "Wrong color argument",
 			from:    0,
 			color:   "some randon color",
-			wantErr: entity.ErrInvlidArgument,
+			wantErr: stderr.ErrInvalidArgument,
 		},
 		{
 			tag:     "Empty house",
 			from:    2,
 			color:   entity.White,
-			wantErr: entity.ErrInvliadRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag:     "Wrong color argument",
 			from:    0,
 			color:   "some randon color",
-			wantErr: entity.ErrInvlidArgument,
+			wantErr: stderr.ErrInvalidArgument,
 		},
 		{
 			tag:   "Valid out white",
@@ -78,7 +79,7 @@ func TestOut(t *testing.T) {
 
 			if tc.wantErr != nil {
 				if !errors.Is(err, tc.wantErr) {
-					t.Fatalf("expected error be [%s] but get [%s]", entity.ErrInvliadRequest, err)
+					t.Fatalf("expected error be [%s] but get [%s]", stderr.ErrInvalidRequest, err)
 				}
 			} else {
 				if err != nil {

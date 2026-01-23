@@ -3,6 +3,7 @@ package board
 import (
 	"errors"
 	"tahkteh/internal/entity"
+	"tahkteh/pkg/stderr"
 	"testing"
 )
 
@@ -18,19 +19,19 @@ func TestNewBoard(t *testing.T) {
 		{
 			tag:     "invalid size",
 			size:    0,
-			wantErr: entity.ErrInvlidArgument,
+			wantErr: stderr.ErrInvalidArgument,
 		},
 		{
 			tag:       "invalid white home",
 			size:      2,
 			whiteHome: []int{5},
-			wantErr:   entity.ErrInvlidArgument,
+			wantErr:   stderr.ErrInvalidArgument,
 		},
 		{
 			tag:       "invalid black home",
 			size:      2,
 			blackHome: []int{5},
-			wantErr:   entity.ErrInvlidArgument,
+			wantErr:   stderr.ErrInvalidArgument,
 		},
 		{
 			tag:       "valid board",
@@ -69,5 +70,3 @@ func TestNewBoard(t *testing.T) {
 		})
 	}
 }
-
-

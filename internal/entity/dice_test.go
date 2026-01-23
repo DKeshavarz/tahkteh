@@ -3,6 +3,7 @@ package entity_test
 import (
 	"errors"
 	"tahkteh/internal/entity"
+	"tahkteh/pkg/stderr"
 	"testing"
 )
 
@@ -17,13 +18,13 @@ func TestNewDice(t *testing.T) {
 			tag:  "low bigger than high",
 			high: 1,
 			low:  6,
-			want: entity.ErrInvlidArgument,
+			want: stderr.ErrInvalidArgument,
 		},
 		{
 			tag:  "negetive number",
 			high: 6,
 			low:  -1,
-			want: entity.ErrInvlidArgument,
+			want: stderr.ErrInvalidArgument,
 		},
 		{
 			tag:  "valid dice",

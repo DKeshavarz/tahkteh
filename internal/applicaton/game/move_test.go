@@ -4,6 +4,7 @@ import (
 	"errors"
 	"tahkteh/internal/entity"
 	"tahkteh/internal/entity/board"
+	"tahkteh/pkg/stderr"
 	"testing"
 )
 
@@ -36,7 +37,7 @@ func TestMove(t *testing.T) {
 			tag:     "Try move empty house",
 			from:    2,
 			to:      1,
-			wantErr: entity.ErrInvliadRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag:     "Move uposite direction",
@@ -54,7 +55,7 @@ func TestMove(t *testing.T) {
 			tag:     "Invalid color moving",
 			from:    1,
 			to:      0,
-			wantErr: entity.ErrInvliadRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag:     "Moving without dice",

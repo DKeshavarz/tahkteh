@@ -2,6 +2,7 @@ package entity
 
 import (
 	"errors"
+	"tahkteh/pkg/stderr"
 	"testing"
 )
 
@@ -14,22 +15,22 @@ func TestNewPlayer(t *testing.T) {
 		wantPlayer *Player
 	}{
 		{
-			tag:   "invalid color",
-			color: "blue",
-			name:  "ali",
-			wantErr: ErrInvlidArgument,
+			tag:     "invalid color",
+			color:   "blue",
+			name:    "ali",
+			wantErr: stderr.ErrInvalidArgument,
 		},
 		{
-			tag:   "invalid name",
-			color: Black,
-			name:  "aliiiiiiiiiiiiiiiiiiiiiii",
-			wantErr: ErrInvlidArgument,
+			tag:     "invalid name",
+			color:   Black,
+			name:    "aliiiiiiiiiiiiiiiiiiiiiii",
+			wantErr: stderr.ErrInvalidArgument,
 		},
 		{
-			tag:   "valid",
-			color: Black,
-			name:  "ali",
-			wantErr: nil,
+			tag:        "valid",
+			color:      Black,
+			name:       "ali",
+			wantErr:    nil,
 			wantPlayer: &Player{name: "ali", color: Black},
 		},
 	}

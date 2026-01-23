@@ -2,6 +2,7 @@ package entity
 
 import (
 	"errors"
+	"tahkteh/pkg/stderr"
 	"testing"
 )
 
@@ -15,7 +16,7 @@ func TestNewPiece(t *testing.T) {
 		{
 			tag:     "invalid color",
 			color:   "somthing",
-			wantErr: ErrInvlidArgument,
+			wantErr: stderr.ErrInvalidArgument,
 		},
 		{
 			tag:       "valid piece",
@@ -52,13 +53,13 @@ func TestColor(t *testing.T) {
 		wantColor Color
 	}{
 		{
-			tag: "getting white color",
-			piece: &Piece{color: White},
+			tag:       "getting white color",
+			piece:     &Piece{color: White},
 			wantColor: White,
 		},
 		{
-			tag: "getting Black color",
-			piece: &Piece{color: Black},
+			tag:       "getting Black color",
+			piece:     &Piece{color: Black},
 			wantColor: Black,
 		},
 	}
@@ -67,7 +68,7 @@ func TestColor(t *testing.T) {
 		t.Run(tc.tag, func(t *testing.T) {
 			color := tc.piece.Color()
 
-			if color !=tc.wantColor {
+			if color != tc.wantColor {
 				t.Fatalf("expected [%s] but get [%s]", tc.wantColor, color)
 			}
 		})

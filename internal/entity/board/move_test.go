@@ -3,6 +3,7 @@ package board
 import (
 	"errors"
 	"tahkteh/internal/entity"
+	"tahkteh/pkg/stderr"
 	"testing"
 )
 
@@ -39,42 +40,42 @@ func TestMove(t *testing.T) {
 			from:    -1,
 			to:      5,
 			color:   entity.White,
-			wantErr: entity.ErrInvlidArgument,
+			wantErr: stderr.ErrInvalidArgument,
 		},
 		{
 			tag:     "invalid destiation",
 			from:    1,
 			to:      50,
 			color:   entity.White,
-			wantErr: entity.ErrInvlidArgument,
+			wantErr: stderr.ErrInvalidArgument,
 		},
 		{
 			tag:     "Empty house",
 			from:    3,
 			to:      4,
 			color:   entity.White,
-			wantErr: entity.ErrInvliadRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag:     "Invalid colors stacking",
 			from:    1,
 			to:      0,
 			color:   entity.White,
-			wantErr: entity.ErrInvliadRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag:     "Invalid color as argument",
 			from:    1,
 			to:      2,
 			color:   "blue",
-			wantErr: entity.ErrInvlidArgument,
+			wantErr: stderr.ErrInvalidArgument,
 		},
 		{
 			tag:     "Invalid colors moving",
 			from:    1,
 			to:      2,
 			color:   entity.Black,
-			wantErr: entity.ErrInvliadRequest,
+			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag:   "valid move whitout hiting",
@@ -108,7 +109,7 @@ func TestMove(t *testing.T) {
 			err := board.Move(tc.from, tc.to, tc.color)
 			if tc.wantErr != nil {
 				if !errors.Is(err, tc.wantErr) {
-					t.Fatalf("expected error be [%s] but get [%s]", entity.ErrInvliadRequest, err)
+					t.Fatalf("expected error be [%s] but get [%s]", stderr.ErrInvalidRequest, err)
 				}
 			} else {
 				if err != nil {

@@ -4,6 +4,7 @@ import (
 	"errors"
 	"tahkteh/internal/applicaton/agent"
 	"tahkteh/internal/entity"
+	"tahkteh/pkg/stderr"
 	"testing"
 )
 
@@ -20,7 +21,7 @@ func TestRegisterPlayer(t *testing.T) {
 			tag:     "invalid name",
 			player1: "to_fucking_long_name",
 			player2: "reza",
-			wantErr: entity.ErrInvlidArgument,
+			wantErr: stderr.ErrInvalidArgument,
 		},
 		{
 			tag:     "valid request",
@@ -92,7 +93,7 @@ func TestRegisterWithAI(t *testing.T) {
 			tag:     "Invalid name",
 			player:  "bog fuckinnnnnnnnnng name",
 			agent:   ai,
-			wantErr: entity.ErrInvlidArgument,
+			wantErr: stderr.ErrInvalidArgument,
 		},
 		{
 			tag:     "No agent provided",

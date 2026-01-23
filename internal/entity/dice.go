@@ -1,9 +1,9 @@
 package entity
 
 import (
-	"errors"
 	"fmt"
 	"math/rand"
+	"tahkteh/pkg/stderr"
 )
 
 type Dice struct {
@@ -11,17 +11,12 @@ type Dice struct {
 	low  int
 }
 
-var (
-	ErrInvlidArgument = errors.New("invalid argument")
-	ErrInvliadRequest = errors.New("invalid request")
-)
-
 func NewDice(low, high int) (*Dice, error) {
 	if low > high {
-		return nil, fmt.Errorf("[%w]: invalid low and high", ErrInvlidArgument)
+		return nil, fmt.Errorf("[%w]: invalid low and high", stderr.ErrInvalidArgument)
 	}
 	if low < 0 {
-		return nil, fmt.Errorf("[%w] : dice can input negetive number", ErrInvlidArgument)
+		return nil, fmt.Errorf("[%w] : dice can input negetive number", stderr.ErrInvalidArgument)
 	}
 	return &Dice{
 		high: high,

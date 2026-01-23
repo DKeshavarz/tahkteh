@@ -3,6 +3,7 @@ package board
 import (
 	"errors"
 	"tahkteh/internal/entity"
+	"tahkteh/pkg/stderr"
 	"testing"
 )
 
@@ -17,13 +18,13 @@ func TestPut_basic(t *testing.T) {
 			tag:     "negetive place",
 			place:   -7,
 			piece:   blackPiece,
-			wantErr: entity.ErrInvlidArgument,
+			wantErr: stderr.ErrInvalidArgument,
 		},
 		{
 			tag:     "more that board size",
 			place:   100,
 			piece:   blackPiece,
-			wantErr: entity.ErrInvlidArgument,
+			wantErr: stderr.ErrInvalidArgument,
 		},
 	}
 
@@ -60,8 +61,8 @@ func TestPut_differntColorNotStack(t *testing.T) {
 	}
 
 	err = b.Put(0, blackPiece)
-	if !errors.Is(err, entity.ErrInvliadRequest) {
-		t.Fatalf("expected err be [%s]  but get [%s]", entity.ErrInvliadRequest, err)
+	if !errors.Is(err, stderr.ErrInvalidRequest) {
+		t.Fatalf("expected err be [%s]  but get [%s]", stderr.ErrInvalidRequest, err)
 	}
 }
 

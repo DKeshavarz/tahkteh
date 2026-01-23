@@ -3,21 +3,20 @@ package board
 import (
 	"fmt"
 	"tahkteh/internal/entity"
+	"tahkteh/pkg/stderr"
 )
-
-
 
 func (b *Board) In(to int, c entity.Color) error {
 	if !b.validPlace(to) {
-		return fmt.Errorf("[%w] the house dosen't exsit", entity.ErrInvlidArgument)
+		return fmt.Errorf("[%w] the house dosen't exsit", stderr.ErrInvalidArgument)
 	}
 
 	if !c.Validate() {
-		return fmt.Errorf("[%w] this color doen't exist", entity.ErrInvlidArgument)
+		return fmt.Errorf("[%w] this color doen't exist", stderr.ErrInvalidArgument)
 	}
 
 	if !b.HaveOut(c) {
-		return fmt.Errorf("[%w] there is no pieces out", entity.ErrInvliadRequest)
+		return fmt.Errorf("[%w] there is no pieces out", stderr.ErrInvalidRequest)
 	}
 
 	var piece *entity.Piece

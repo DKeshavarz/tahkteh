@@ -3,6 +3,7 @@ package board
 import (
 	"fmt"
 	"tahkteh/internal/entity"
+	"tahkteh/pkg/stderr"
 )
 
 type Board struct {
@@ -18,7 +19,7 @@ type Board struct {
 // Use builder disghn patter
 func NewBoard(size int, whitehome, blackHome []int) (*Board, error) {
 	if size <= 0 {
-		return nil, fmt.Errorf("[%w], borad size must be positive", entity.ErrInvlidArgument)
+		return nil, fmt.Errorf("[%w], borad size must be positive", stderr.ErrInvalidArgument)
 	}
 	arr := make([][]*entity.Piece, 0, size)
 	for range size {
@@ -27,19 +28,19 @@ func NewBoard(size int, whitehome, blackHome []int) (*Board, error) {
 
 	for _, val := range whitehome {
 		if !(0 <= val && val < size) {
-			return nil, fmt.Errorf("[%w], house should be on board", entity.ErrInvlidArgument)
+			return nil, fmt.Errorf("[%w], house should be on board", stderr.ErrInvalidArgument)
 		}
 	}
 
 	for _, val := range blackHome {
 		if !(0 <= val && val < size) {
-			return nil, fmt.Errorf("[%w], house should be on board", entity.ErrInvlidArgument)
+			return nil, fmt.Errorf("[%w], house should be on board", stderr.ErrInvalidArgument)
 		}
 	}
 
 	return &Board{
-		size:   size,
-		places: arr,
+		size:      size,
+		places:    arr,
 		blackHome: blackHome,
 		whiteHome: whitehome,
 	}, nil
