@@ -5,15 +5,20 @@ import (
 )
 
 type GameController interface {
+	//TODO Remobe this function and use them as constectore 
 	RegisterPlayer(player1, player2 string) (*GameStatus, error)
 	RegisterWithAI(playerName string) (*GameStatus, error)
-	Subscribe() <-chan *GameStatus
-	Publish(gameStatus *GameStatus)
+
+
 	CurrentColor() entity.Color
 	HaveMove(int) bool
 
+	// comunication
+	Subscribe() <-chan *GameStatus
+	Publish(gameStatus *GameStatus)
+
 	// New moves
-	// Put(piece entity.Piece, place int) error
+	Put(place int, piece entity.Piece) error
 	// Pick(place int)
 
 	

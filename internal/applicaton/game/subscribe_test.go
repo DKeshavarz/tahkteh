@@ -6,7 +6,7 @@ import (
 )
 
 func TestPubSub_OneUser(t *testing.T) {
-	service := New(aiAgent)
+	service := New(aiAgent, nil)
 	ch := service.Subscribe()
 
 	if ch == nil {
@@ -37,7 +37,7 @@ func TestPubSub_OneUser(t *testing.T) {
 
 func TestPubSub_ManyUser(t *testing.T) {
 	const numberOfSubscribers = 3
-	service := New(aiAgent)
+	service := New(aiAgent, nil)
 	board, err := board.NewBoard(5, nil, []int{1, 2})
 	if err != nil {
 		t.Fatal("expected error be nil")

@@ -8,6 +8,6 @@ import (
 
 func main() {
 	agent := agent.New()
-	gc := app.New(agent)
+	gc := app.New(agent, nil)
 	delivery.Start(gc)
 }

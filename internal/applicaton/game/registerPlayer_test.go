@@ -44,7 +44,7 @@ func TestRegisterPlayer(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.tag, func(t *testing.T) {
 			ai := agent.New()
-			service := New(ai)
+			service := New(ai, nil)
 			gameStatus, err := service.RegisterPlayer(tc.player1, tc.player2)
 
 			if tc.wantErr != nil {
@@ -122,7 +122,7 @@ func TestRegisterWithAI(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.tag, func(t *testing.T) {
 
-			service := New(tc.agent)
+			service := New(tc.agent, nil)
 			gameStatus, err := service.RegisterWithAI(tc.player)
 
 			if tc.wantErr != nil {

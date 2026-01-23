@@ -25,15 +25,19 @@ type GameStatus struct {
 	Board [][]*entity.Piece
 }
 
-func New(ai agent.Agent) GameController {
+func New(ai agent.Agent, board *board.Board) GameController {
 	dice, err := entity.NewDice(1, 6)
 	if err != nil {
 		log.Fatal(err)
 	}
+	if board == nil {
+		board = defaultBoard()
+	}
+	
 	return &gameController{
 		turn:  1,
 		dice:  dice,
-		board: defaultBoard(),
+		board: board,
 		ai:    ai,
 	}
 }
