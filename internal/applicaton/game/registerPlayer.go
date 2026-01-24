@@ -8,6 +8,7 @@ import (
 
 
 func (g *gameController) RegisterPlayer(player1, player2 string) (response *GameStatus, err error) {
+	g.players = make([]*entity.Player, 2)
 	if g.players[0], err = entity.NewPlayer(player1, entity.White); err != nil {
 		return nil, err
 	}
@@ -26,6 +27,7 @@ func (g *gameController) RegisterPlayer(player1, player2 string) (response *Game
 }
 
 func (g *gameController) RegisterWithAI(playerName string) (response *GameStatus, err error) {
+	g.players = make([]*entity.Player, 1)
 	if g.players[0], err = entity.NewPlayer(playerName, entity.White); err != nil {
 		return nil, err
 	}
