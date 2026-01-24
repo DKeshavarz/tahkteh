@@ -21,6 +21,9 @@ func MoveCmd(g game.GameController, from, to int) Command {
 }
 
 func (m *MoveCommand) Execute() error {
+	if m.game.HaveOut() {
+		return stderr.InvalidReq("put your piece in first")
+	}
 	color := m.game.CurrentColor()
 	if (color == entity.Black && m.from >= m.to) || (color == entity.White && m.from <= m.to) {
 		return stderr.InvalidReq("you are moving in opposite direction")

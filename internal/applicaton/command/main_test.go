@@ -12,6 +12,8 @@ type mockGameController struct {
 
 	pickPiece *entity.Piece
 	pickErr   error
+
+	haveOut bool
 }
 
 func (m *mockGameController) RegisterPlayer(player1, player2 string) (*game.GameStatus, error) {
@@ -57,3 +59,5 @@ func (m *mockGameController) Put(place int, piece *entity.Piece) error {
 func (m *mockGameController) Pick(place int) (*entity.Piece, error) {
 	return m.pickPiece, m.pickErr
 }
+
+func (m *mockGameController) HaveOut() bool {return m.haveOut}

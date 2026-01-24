@@ -15,61 +15,68 @@ func TestMoveCmd(t *testing.T) {
 		tag        string
 		controller game.GameController
 		from, to   int
-		wantErr error
+		wantErr    error
 	}{
 		{
-			tag: "White move oposited direction",
+			tag:        "Can't move beacuse piece is out",
+			controller: &mockGameController{haveOut: true, colorTurn: entity.White, haveDice: true},
+			from:       5,
+			to:         4,
+			wantErr:    stderr.ErrInvalidRequest,
+		},
+		{
+			tag:        "White move oposited direction",
 			controller: &mockGameController{colorTurn: entity.White},
-			from: 5,
-			to: 6,
-			wantErr: stderr.ErrInvalidRequest,
+			from:       5,
+			to:         6,
+			wantErr:    stderr.ErrInvalidRequest,
 		},
 		{
-			tag: "Black move oposited direction",
+			tag:        "Black move oposited direction",
 			controller: &mockGameController{colorTurn: entity.Black},
-			from: 18,
-			to: 17,
-			wantErr: stderr.ErrInvalidRequest,
+			from:       18,
+			to:         17,
+			wantErr:    stderr.ErrInvalidRequest,
 		},
 		{
-			tag: "Move without dice",
+			tag:        "Move without dice",
 			controller: &mockGameController{colorTurn: entity.Black},
-			from: 18,
-			to: 19,
-			wantErr: stderr.ErrInvalidRequest,
+			from:       18,
+			to:         19,
+			wantErr:    stderr.ErrInvalidRequest,
 		},
 		{
 			tag: "Play with opponent piece",
 			controller: &mockGameController{
 				colorTurn: entity.Black,
-				haveDice: true,
-				pickErr: stderr.ErrInvalidRequest,
+				haveDice:  true,
+				pickErr:   stderr.ErrInvalidRequest,
 			},
-			from: 18,
-			to: 20,
+			from:    18,
+			to:      20,
 			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag: "Put piece in wrong place",
 			controller: &mockGameController{
 				colorTurn: entity.Black,
-				haveDice: true,
+				haveDice:  true,
 				pickPiece: blackPiece,
-				putErr: stderr.ErrInvalidRequest,
+				putErr:    stderr.ErrInvalidRequest,
 			},
-			from: 18,
-			to: 20,
+			from:    18,
+			to:      20,
 			wantErr: stderr.ErrInvalidRequest,
 		},
 		{
 			tag: "valid move",
 			controller: &mockGameController{
 				colorTurn: entity.Black,
-				haveDice: true,
+				haveDice:  true,
 				pickPiece: blackPiece,
 			},
-			from: 18,
-			to: 20,
+			from:    18,
+			to:      20,
 			wantErr: nil,
 		},
 	}
