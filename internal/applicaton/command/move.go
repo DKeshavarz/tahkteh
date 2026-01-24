@@ -2,6 +2,9 @@ package command
 
 import (
 	"tahkteh/internal/applicaton/game"
+	"tahkteh/internal/entity"
+	"tahkteh/pkg/helper"
+	"tahkteh/pkg/stderr"
 )
 
 type MoveCommand struct {
@@ -18,14 +21,25 @@ func MoveCmd(g game.GameController, from, to int) Command {
 }
 
 func (m *MoveCommand) Execute() error {
-	// color := m.game.CurrentColor()
-	// if (color == entity.Black && m.from >= m.to) || (color == entity.White && m.from <= m.to) {
-	// 	return fmt.Errorf("[%w] you are moving in opposite direction", game.ErrInvalidRequest)
-	// }
-	// dice := helper.Abs(m.from - m.to)
-	// if exist := m.game.HaveMove(dice); !exist {
-	// 	return fmt.Errorf("[%wplay acording to dice!", game.ErrInvalidRequest)
-	// }
-	_, err := m.game.Move(m.from, m.to)
-	return err
+	color := m.game.CurrentColor()
+	if (color == entity.Black && m.from >= m.to) || (color == entity.White && m.from <= m.to) {
+		return stderr.InvalidReq("you are moving in opposite direction")
+	}
+
+	dice := helper.Abs(m.from - m.to)
+	if exist := m.game.HaveMove(dice); !exist {
+		return stderr.InvalidReq("play acording to dice!")
+	}
+	
+	piece , err := m.game.Pick(m.from)
+	if err != nil {
+		return err
+	}
+
+	if err := m.game.Put(m.to, piece); err != nil {
+		m.game.Put(m.from, piece)
+		return err
+	}
+	
+	return nil
 }

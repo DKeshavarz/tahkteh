@@ -8,23 +8,36 @@ import (
 type mockGameController struct {
 	colorTurn entity.Color
 	haveDice  bool
+	putErr    error
+
+	pickPiece *entity.Piece
+	pickErr   error
 }
 
 func (m *mockGameController) RegisterPlayer(player1, player2 string) (*game.GameStatus, error) {
 	return nil, nil
 }
+
 func (m *mockGameController) RegisterWithAI(playerName string) (*game.GameStatus, error) {
 	return nil, nil
 }
-func (m *mockGameController) Subscribe() <-chan *game.GameStatus {
-	return nil
-}
+
 func (m *mockGameController) Move(from, to int) (*game.GameStatus, error) {
 	return nil, nil
 }
+
+func (m *mockGameController) Subscribe() <-chan *game.GameStatus {
+	return nil
+}
+
+func (m *mockGameController) Publish(gameStatus *game.GameStatus) {
+
+}
+
 func (m *mockGameController) Out(from int) (*game.GameStatus, error) {
 	return nil, nil
 }
+
 func (m *mockGameController) In(to int) (*game.GameStatus, error) {
 	return nil, nil
 }
@@ -35,4 +48,12 @@ func (m *mockGameController) CurrentColor() entity.Color {
 
 func (m *mockGameController) HaveMove(number int) bool {
 	return m.haveDice
+}
+
+func (m *mockGameController) Put(place int, piece *entity.Piece) error {
+	return m.putErr
+}
+
+func (m *mockGameController) Pick(place int) (*entity.Piece, error) {
+	return m.pickPiece, m.pickErr
 }
