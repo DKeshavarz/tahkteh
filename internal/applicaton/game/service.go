@@ -6,6 +6,7 @@ import (
 	"tahkteh/internal/applicaton/agent"
 	"tahkteh/internal/entity"
 	"tahkteh/internal/entity/board"
+	"tahkteh/pkg/stderr"
 )
 
 type gameController struct {
@@ -154,4 +155,24 @@ func (g *gameController) HaveOut() bool {
 		}
 	}
 	return false
+}
+func (g *gameController) BringOut(house int) error {
+	color := g.CurrentColor()
+	pieceIndex := -1
+	for i := range g.outs {
+		if g.outs[i].Color() == color {
+			pieceIndex = i
+		}
+	}
+
+	if pieceIndex == -1 {
+		return stderr.InvalidReq("you don't have any piece out")
+	}
+
+	if err := g.Put(house, g.outs[pieceIndex]); err != nil {
+		return err
+	}
+
+	g.outs = append(g.outs[:pieceIndex], g.outs[pieceIndex+1:]...)
+	return nil
 }

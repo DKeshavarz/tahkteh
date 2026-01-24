@@ -1,8 +1,10 @@
 package game
 
 import (
+	"errors"
 	"tahkteh/internal/entity"
 	"tahkteh/internal/entity/board"
+	"tahkteh/pkg/stderr"
 	"testing"
 )
 
@@ -156,7 +158,7 @@ func TestHaveOut(t *testing.T) {
 			tag: "Have black out in white turn",
 			game: gameController{
 				turn: 2,
-				outs: []*entity.Piece{testWhitePiece,},
+				outs: []*entity.Piece{testWhitePiece},
 			},
 			want: false,
 		},
@@ -167,6 +169,72 @@ func TestHaveOut(t *testing.T) {
 			got := tc.game.HaveOut()
 			if tc.want != got {
 				t.Fatal("expected", tc.want, ",but got", got)
+			}
+		})
+	}
+}
+
+func TestBringOut(t *testing.T) {
+	tests := []struct {
+		tag      string
+		game     *gameController
+		house    int
+		wantErr  error
+		wantGame *gameController
+	}{
+		{
+			tag: "nothing out",
+			game: &gameController{
+				outs: nil,
+			},
+			wantErr: stderr.ErrInvalidRequest,
+		},
+		{
+			tag: "can't put piece",
+			game: &gameController{
+				turn: 1,
+				outs: []*entity.Piece{testWhitePiece},
+				board: board.New(
+					board.WithSize(10),
+					board.Put(2, []*entity.Piece{testBlackPiece, testBlackPiece}),
+				),
+			},
+			house:   2,
+			wantErr: stderr.ErrInvalidRequest,
+		},
+		{
+			tag: "valid",
+			game: &gameController{
+				turn: 1,
+				outs: []*entity.Piece{testWhitePiece},
+				board: board.New(
+					board.WithSize(10),
+					board.Put(2, []*entity.Piece{testBlackPiece}),
+				),
+			},
+			house:   2,
+			wantErr: nil,
+			wantGame: &gameController{
+				turn: 1,
+				outs: []*entity.Piece{testBlackPiece},
+				board: board.New(
+					board.WithSize(10),
+					board.Put(2, []*entity.Piece{testWhitePiece}),
+				),
+			},
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.tag, func(t *testing.T) {
+			err := tc.game.BringOut(tc.house)
+
+			if !errors.Is(err, tc.wantErr) {
+				t.Fatalf("expected [%s] but got [%s]", tc.wantErr, err)
+			}
+
+			if tc.wantGame != nil && !tc.wantGame.equal(tc.game) {
+				t.Fatalf("expected [%v] but got [%v]", tc.wantGame, tc.game)
 			}
 		})
 	}

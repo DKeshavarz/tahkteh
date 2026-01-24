@@ -21,6 +21,7 @@ type GameController interface {
 	Put(place int, piece *entity.Piece) error
 	Pick(place int) (*entity.Piece, error)
 	HaveOut() bool
+	BringOut(house int) error
 	
 	// Moves
 	Move(from, to int) (*GameStatus, error)
