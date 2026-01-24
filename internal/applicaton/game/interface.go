@@ -20,7 +20,7 @@ type GameController interface {
 	// New moves
 	Put(place int, piece *entity.Piece) error
 	Pick(place int) (*entity.Piece, error)
-
+	HaveOut() bool
 	
 	// Moves
 	Move(from, to int) (*GameStatus, error)

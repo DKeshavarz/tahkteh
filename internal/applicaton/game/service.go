@@ -145,3 +145,13 @@ func (g *gameController) equal(game *gameController) bool {
 	}
 	return true
 }
+
+func (g *gameController) HaveOut() bool {
+	color := g.CurrentColor()
+	for _, val := range g.outs {
+		if val.Color() == color {
+			return true
+		}
+	}
+	return false
+}

@@ -42,15 +42,15 @@ func TestHaveMove(t *testing.T) {
 		expected bool
 	}{
 		{
-			tag: "Have dice",
-			service: &gameController{moves: []int{1,2}},
-			number: 2,
+			tag:      "Have dice",
+			service:  &gameController{moves: []int{1, 2}},
+			number:   2,
 			expected: true,
 		},
 		{
-			tag: "Do not have dice",
-			service: &gameController{moves: []int{1,2}},
-			number: 5,
+			tag:      "Do not have dice",
+			service:  &gameController{moves: []int{1, 2}},
+			number:   5,
 			expected: false,
 		},
 	}
@@ -68,9 +68,9 @@ func TestHaveMove(t *testing.T) {
 func TestEqual(t *testing.T) {
 	p1, _ := entity.NewPlayer("player 1", entity.White)
 	p2, _ := entity.NewPlayer("player 2", entity.Black)
-	tests := []struct{
-		tag string
-		a, b *gameController
+	tests := []struct {
+		tag      string
+		a, b     *gameController
 		expected bool
 	}{
 		{
@@ -86,11 +86,11 @@ func TestEqual(t *testing.T) {
 		{
 			tag: "differnt on player",
 			a: &gameController{
-				turn: 2,
+				turn:    2,
 				players: []*entity.Player{p1},
 			},
 			b: &gameController{
-				turn: 2,
+				turn:    2,
 				players: []*entity.Player{p2},
 			},
 			expected: false,
@@ -98,30 +98,30 @@ func TestEqual(t *testing.T) {
 		{
 			tag: "differnt on boards",
 			a: &gameController{
-				turn: 2,
+				turn:    2,
 				players: []*entity.Player{p1, p2},
-				board: board.New(board.WithSize(5)),
+				board:   board.New(board.WithSize(5)),
 			},
 			b: &gameController{
-				turn: 2,
+				turn:    2,
 				players: []*entity.Player{p1, p2},
-				board: board.New(board.WithSize(2)),
+				board:   board.New(board.WithSize(2)),
 			},
 			expected: false,
 		},
 		{
 			tag: "differnt on outs",
 			a: &gameController{
-				turn: 2,
+				turn:    2,
 				players: []*entity.Player{p1, p2},
-				board: board.New(board.WithSize(2)),
-				outs: []*entity.Piece{testWhitePiece},
+				board:   board.New(board.WithSize(2)),
+				outs:    []*entity.Piece{testWhitePiece},
 			},
 			b: &gameController{
-				turn: 2,
+				turn:    2,
 				players: []*entity.Player{p1, p2},
-				board: board.New(board.WithSize(2)),
-				outs: nil,
+				board:   board.New(board.WithSize(2)),
+				outs:    nil,
 			},
 			expected: false,
 		},
@@ -133,6 +133,40 @@ func TestEqual(t *testing.T) {
 
 			if tc.expected != got {
 				t.Fatal("expected", tc.expected, ",got", got)
+			}
+		})
+	}
+}
+
+func TestHaveOut(t *testing.T) {
+	tests := []struct {
+		tag  string
+		game gameController
+		want bool
+	}{
+		{
+			tag: "Have white out in white turn",
+			game: gameController{
+				turn: 1,
+				outs: []*entity.Piece{testWhitePiece, testBlackPiece},
+			},
+			want: true,
+		},
+		{
+			tag: "Have black out in white turn",
+			game: gameController{
+				turn: 2,
+				outs: []*entity.Piece{testWhitePiece,},
+			},
+			want: false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.tag, func(t *testing.T) {
+			got := tc.game.HaveOut()
+			if tc.want != got {
+				t.Fatal("expected", tc.want, ",but got", got)
 			}
 		})
 	}
