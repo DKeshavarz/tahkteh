@@ -11,7 +11,8 @@ type GameController interface {
 
 
 	CurrentColor() entity.Color
-	HaveMove(int) bool
+	HaveMove(num int) bool
+	ConsumeMove(num int)
 
 	// comunication
 	Subscribe() <-chan *GameStatus

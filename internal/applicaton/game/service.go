@@ -176,3 +176,17 @@ func (g *gameController) BringOut(house int) error {
 	g.outs = append(g.outs[:pieceIndex], g.outs[pieceIndex+1:]...)
 	return nil
 }
+func (g *gameController) ConsumeMove(num int){
+	targetIndex := -1
+	for i, val := range g.moves {
+		if val == num {
+			targetIndex = i
+		}
+	}
+
+	if targetIndex == -1 {
+		return
+	}
+
+	g.moves = append(g.moves[:targetIndex], g.moves[targetIndex+1:]...)
+}
