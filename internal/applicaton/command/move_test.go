@@ -90,6 +90,10 @@ func TestMoveCmd(t *testing.T) {
 				if !errors.Is(err, tc.wantErr) {
 					t.Fatalf("expected [%s] but got [%s]", tc.wantErr, err)
 				}
+			} else {
+				if err != nil {
+					t.Fatalf("expected nil but got [%s]", err)
+				}
 			}
 		})
 	}
